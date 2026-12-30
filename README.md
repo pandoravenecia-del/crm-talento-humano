@@ -1,4 +1,4 @@
-# NúcleoTH — CRM de Talento Humano por Roles
+# Brain — CRM de Talento Humano por Roles
 
 Landing page interactiva y espacio operativo tipo CRM diseñado para segmentar roles de oficina en Talento Humano, controlar sus responsabilidades y documentar labores diarias.
 
