@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NúcleoTH — CRM de Talento Humano y Gestión de Labores por Rol</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --accent: #f1f5f9;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #0284c7;
+      --chart-3: #2563eb;
+      --chart-4: #0d9488;
+      --chart-5: #d97706;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">
+          NT
+        </div>
+        <div class="truncate">
+          <span class="font-semibold text-sm tracking-tight">NúcleoTH</span>
+          <span class="hidden sm:inline text-xs text-[var(--muted-foreground)] ml-2">CRM Operativo de Talento Humano</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-[var(--muted-foreground)]">
+        <a href="#workspace" class="hover:text-[var(--foreground)] transition-colors">Espacio por Cargo</a>
+        <a href="#modulos" class="hover:text-[var(--foreground)] transition-colors">8 Módulos</a>
+        <a href="#kpis" class="hover:text-[var(--foreground)] transition-colors">KPIs en Tiempo Real</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#workspace" class="px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition-opacity">
+          Documentar Labor
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+          Plataforma Integral Hire-to-Retire
+        </p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+          Segmenta roles de oficina, controla responsabilidades y documenta cada labor en tiempo real.
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+          Un CRM diseñado para equipos de Talento Humano y Finanzas: cada cargo tiene su propio tablero de control operativo, alertas legales automáticas (contratos, IVSS, FAOV, INCES, MINTRA) y una bitácora individual para registrar evidencias y entregables diarios.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#workspace" class="px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90 transition-opacity">
+            Abrir CRM por Cargo
+          </a>
+          <a href="#modulos" class="px-4 py-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm font-medium hover:bg-[var(--accent)] transition-colors">
+            Ver Arquitectura de 8 Módulos
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Summary Card -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+          <div>
+            <p class="text-xs text-[var(--muted-foreground)]">Estado Global de la Organización</p>
+            <p class="text-base font-semibold">Pulso Operativo Hoy</p>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-[var(--accent)] text-[var(--foreground)]">
+            8 Roles Activos
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <p class="text-xs text-[var(--muted-foreground)]">Cobertura Vacantes</p>
+            <p class="text-xl font-bold tabular-nums mt-0.5">18 días</p>
+            <p class="text-xs text-[var(--success)] mt-0.5">Meta: &le; 21 días</p>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <p class="text-xs text-[var(--muted-foreground)]">Contratos por Vencer</p>
+            <p class="text-xl font-bold tabular-nums mt-0.5">5 alertas</p>
+            <p class="text-xs text-[var(--warning)] mt-0.5">Ventana 30 / 15 / 5d</p>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <p class="text-xs text-[var(--muted-foreground)]">Plan de Formación</p>
+            <p class="text-xl font-bold tabular-nums mt-0.5">78.4%</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Cumplimiento anual</p>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <p class="text-xs text-[var(--muted-foreground)]">Labores Documentadas</p>
+            <p id="hero-total-logs" class="text-xl font-bold tabular-nums mt-0.5">0</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">En bitácora del equipo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Role-Segmented CRM Workspace -->
+    <section id="workspace" class="space-y-5 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Espacio de Trabajo Segmentado por Cargo</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Selecciona un rol de oficina para gestionar sus responsabilidades, revisar sus registros en el CRM y documentar sus labores.
+          </p>
+        </div>
+        <button id="btn-reset-demo" type="button" class="self-start sm:self-auto text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+          Restaurar datos demo
+        </button>
+      </div>
+
+      <!-- Role Selector Strip -->
+      <div id="role-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Roles de oficina">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Role Header Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="role-badge" class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+            <span id="role-dept" class="text-xs text-[var(--muted-foreground)]"></span>
+          </div>
+          <h3 id="role-title" class="text-lg sm:text-xl font-bold tracking-tight"></h3>
+          <p id="role-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+        </div>
+        <div class="flex items-center gap-4 shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-[var(--border)]">
+          <div class="text-left md:text-right">
+            <p class="text-xs text-[var(--muted-foreground)]">Cumplimiento de Responsabilidades</p>
+            <p id="role-compliance-text" class="text-lg font-bold tabular-nums">0%</p>
+          </div>
+          <div class="w-24 h-2 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="role-compliance-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column CRM Workspace: Left (Responsibilities + Live CRM Records) | Right (Labor Documentation Logbook) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column (7 cols): Responsibilities + CRM Data -->
+        <div class="lg:col-span-7 space-y-6 min-w-0">
+
+          <!-- Responsibilities Checklist -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm font-semibold">Control de Responsabilidades del Cargo</h4>
+              <span id="resp-count" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+            </div>
+            <div id="responsibilities-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- CRM Operational Panel (Dynamic per role) -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 id="crm-panel-title" class="text-sm font-semibold">Registros Activos en CRM</h4>
+                <p id="crm-panel-subtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+              </div>
+              <span id="crm-panel-tag" class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]"></span>
+            </div>
+            <div id="crm-panel-content" class="overflow-x-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column (5 cols): Space to Document Labors (Bitácora) -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-5 min-w-0">
+          <div class="border-b border-[var(--border)] pb-3">
+            <h4 class="text-sm font-semibold">Bitácora de Documentación de Labores</h4>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Espacio para que el titular del cargo registre avances, evidencias y entregables diarios.
+            </p>
+          </div>
+
+          <!-- Form to Add New Labor Entry -->
+          <form id="labor-form" class="space-y-3">
+            <div>
+              <label for="labor-title" class="block text-xs font-medium mb-1">Labor o actividad realizada *</label>
+              <input id="labor-title" type="text" required placeholder="Ej. Verificación de referencias para Analista Contable"
+                class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="labor-process" class="block text-xs font-medium mb-1">Subproceso / Área</label>
+                <select id="labor-process"
+                  class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                  <!-- Populated by JS per role -->
+                </select>
+              </div>
+              <div>
+                <label for="labor-status" class="block text-xs font-medium mb-1">Estatus</label>
+                <select id="labor-status"
+                  class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                  <option value="Completada">Completada</option>
+                  <option value="En progreso">En progreso</option>
+                  <option value="Pendiente revisión">Pendiente revisión</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="labor-notes" class="block text-xs font-medium mb-1">Evidencia, código de acta o notas</label>
+              <textarea id="labor-notes" rows="2" placeholder="Ej. Expediente digital actualizado, PDF firmado adjunto en carpeta..."
+                class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-2 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">
+              + Registrar Labor en Bitácora
+            </button>
+          </form>
+
+          <!-- Filter & Entries List -->
+          <div class="space-y-3 pt-2 border-t border-[var(--border)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Historial del Cargo (<span id="log-count" class="tabular-nums">0</span>)</span>
+              <select id="log-filter" aria-label="Filtrar labores"
+                class="px-2 py-1 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="ALL">Todos los estatus</option>
+                <option value="Completada">Completada</option>
+                <option value="En progreso">En progreso</option>
+                <option value="Pendiente revisión">Pendiente revisión</option>
+              </select>
+            </div>
+
+            <div id="labor-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8-Module Architecture Grid -->
+    <section id="modulos" class="space-y-5 scroll-mt-16">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Mapa de los 8 Módulos del Sistema</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          Haz clic en cualquier módulo para saltar directamente al espacio CRM del cargo responsable.
+        </p>
+      </div>
+
+      <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Real-time KPIs Section -->
+    <section id="kpis" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-6 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight">Dashboard Gerencial — KPIs en Tiempo Real</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Consolidado automático alimentado por la operación diaria de los 7 cargos operativos.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-[var(--success)]">Sincronizado con módulos</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Tiempo promedio de cobertura</span>
+            <span class="text-xs font-medium text-[var(--success)]">-3 días vs mes ant.</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">18.4 días</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-1)]" style="width: 72%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Contratos por vencer (30 días)</span>
+            <span class="text-xs font-medium text-[var(--warning)]">2 críticos (&le;5d)</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">5 contratos</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--warning)]" style="width: 40%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Índice de rotación mensual</span>
+            <span class="text-xs font-medium text-[var(--success)]">Saludable (&lt;3%)</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">2.1%</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-2)]" style="width: 21%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">% Cumplimiento plan de formación</span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">142h ejecutadas</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">78.4%</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-3)]" style="width: 78.4%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Costo total nómina (Real vs. Presup.)</span>
+            <span class="text-xs font-medium text-[var(--success)]">-1.8% bajo presup.</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">$48,250 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ $49,150</span></p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-4)]" style="width: 98.2%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Índice de ausentismo laboral</span>
+            <span class="text-xs font-medium text-[var(--warning)]">3 reposos activos</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">3.4%</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-5)]" style="width: 34%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[var(--border)] mt-12 py-6 text-center text-xs text-[var(--muted-foreground)]">
+    NúcleoTH — Prototipo CRM de Gestión de Talento Humano y Documentación de Labores por Cargo
+  </footer>
+
+  <script>
+    const ROLES = [
+      {
+        id: "ats",
+        badge: "Módulo 1 y 1.1",
+        tabName: "Reclutamiento (ATS)",
+        title: "Especialista de Reclutamiento y Onboarding",
+        dept: "Atracción de Talento",
+        desc: "Controla vacantes, pipeline de selección, fuentes (LinkedIn, Kuentro, referidos), tiempo de cobertura e inducción de nuevos ingresos.",
+        processes: ["Control de Vacantes", "Evaluación Técnica/Psicológica", "Verificación Cédula/Referencias", "Planteamiento de Oferta", "Onboarding y Equipos"],
+        responsibilities: [
+          { id: "r1", text: "Actualizar estatus de vacantes abiertas en las 9 etapas del pipeline", done: true },
+          { id: "r2", text: "Registrar fuente de reclutamiento (LinkedIn, Kuentro, referidos) por candidato", done: true },
+          { id: "r3", text: "Validar verificación de cédula y referencias laborales antes de oferta", done: false },
+          { id: "r4", text: "Confirmar presentación de empresa, inducción y asignación de equipos (Onboarding)", done: false }
+        ],
+        crmTitle: "Vacantes Activas y Tiempo de Cobertura",
+        crmSubtitle: "Cálculo automático entre fecha de aprobación y cierre",
+        crmTag: "Pipeline 9 Estados",
+        crmType: "table",
+        crmHeaders: ["Cargo / Depto", "Motivo", "Fuente", "Estatus Actual", "Días"],
+        crmRows: [
+          ["Analista Contable · Finanzas", "Reemplazo", "Kuentro", "Verificación referencias", "14d"],
+          ["Coord. Logística · Operaciones", "Nuevo ingreso", "LinkedIn", "Evaluación médica y psic.", "21d"],
+          ["Ejecutivo Ventas · Comercial", "Nuevo ingreso", "Referidos", "Planteamiento de oferta", "11d"],
+          ["Asistente SSL · Seguridad", "Reemplazo", "Kuentro", "Vacante cubierta", "16d"]
+        ],
+        defaultLogs: [
+          { id: "l1", title: "Verificación de 2 referencias laborales para Analista Contable", process: "Verificación Cédula/Referencias", status: "Completada", notes: "Referencias positivas en empresa anterior. Listo para oferta.", date: "Hoy, 09:30" },
+          { id: "l2", title: "Coordinación de laptop e inducción para Asistente SSL", process: "Onboarding y Equipos", status: "En progreso", notes: "IT confirmó entrega de equipo para el lunes 8:00 AM.", date: "Ayer, 16:15" }
+        ]
+      },
+      {
+        id: "personal",
+        badge: "Módulo 2",
+        tabName: "Personal y Contratos",
+        title: "Analista de Administración de Personal",
+        dept: "Gestión Humana",
+        desc: "Administra el expediente maestro, estatus laboral, contratos, alertas automáticas de vencimiento (30/15/5 días) y recaudos digitales.",
+        processes: ["Expediente Maestro", "Gestión de Contratos", "Alertas 30/15/5 días", "Control Documental"],
+        responsibilities: [
+          { id: "p1", text: "Mantener actualizado el estatus laboral (activo, reposo, vacaciones, egresado) y jefe inmediato", done: true },
+          { id: "p2", text: "Gestionar renovaciones tras alertas automáticas de 30, 15 y 5 días", done: false },
+          { id: "p3", text: "Auditar vigencia de recaudos digitales (cédula, RIF, certificado de salud, títulos)", done: true }
+        ],
+        crmTitle: "Contratos y Alertas de Vencimiento",
+        crmSubtitle: "Semáforo automático 30, 15 y 5 días antes de vencer",
+        crmTag: "Expediente Digital",
+        crmType: "table",
+        crmHeaders: ["Colaborador", "Tipo Contrato", "Renov.", "Vencimiento", "Recaudos"],
+        crmRows: [
+          ["María González · Admin", "Determinado", "1", "En 4 días (Alerta 5d)", "Completo"],
+          ["Carlos Pérez · Almacén", "Por trabajo", "0", "En 12 días (Alerta 15d)", "Cert. Salud vencido"],
+          ["Ana Rodríguez · Ventas", "Pasantía", "0", "En 26 días (Alerta 30d)", "Completo"],
+          ["Luis Torres · TI", "Indeterminado", "—", "Vigente (Activo)", "Completo"]
+        ],
+        defaultLogs: [
+          { id: "l3", title: "Notificación enviada a Gerencia por vencimiento de María González (5 días)", process: "Alertas 30/15/5 días", status: "Completada", notes: "Se solicitó aprobación de 2da prórroga.", date: "Hoy, 08:45" },
+          { id: "l4", title: "Solicitud de renovación de Certificado de Salud a Carlos Pérez", process: "Control Documental", status: "Pendiente revisión", notes: "Expediente digital marcado con alerta amarilla.", date: "Ayer, 14:20" }
+        ]
+      },
+      {
+        id: "nomina",
+        badge: "Módulo 3",
+        tabName: "Nómina y Parafiscales",
+        title: "Especialista de Nómina y Compensación",
+        dept: "Compensación y Finanzas",
+        desc: "Controla tabulador salarial, multimoneda, novedades (horas extras, viáticos, reposos), obligaciones legales (IVSS, FAOV, INCES, MINTRA) e historial salarial.",
+        processes: ["Estructura Salarial", "Novedades y Variables", "Parafiscales (IVSS/FAOV/INCES/MINTRA)", "Historial Salarial"],
+        responsibilities: [
+          { id: "n1", text: "Cargar novedades quincenales (horas extras, feriados, comisiones, viáticos, reposos)", done: true },
+          { id: "n2", text: "Verificar solvencia mensual/trimestral de IVSS, FAOV, INCES y MINTRA", done: false },
+          { id: "n3", text: "Registrar ajustes salariales con fecha efectiva, motivo y % de aumento", done: true }
+        ],
+        crmTitle: "Obligaciones Legales y Novedades del Período",
+        crmSubtitle: "Estatus de entes parafiscales y cierre quincenal",
+        crmTag: "Multimoneda / Quincenal",
+        crmType: "table",
+        crmHeaders: ["Ente / Concepto", "Periodicidad", "Base / Referencia", "Estatus"],
+        crmRows: [
+          ["IVSS (Seguro Social)", "Mensual", "Nómina Activa (48 trab.)", "Al día"],
+          ["FAOV (Banavih)", "Mensual", "Salario Integral", "Por declarar (vence 5to día)"],
+          ["INCES", "Trimestral", "Aporte Patronal 2% / Trab. 0.5%", "Al día"],
+          ["MINTRA (Declaración)", "Trimestral", "Planilla Trimestral", "Pendiente carga TXT"]
+        ],
+        defaultLogs: [
+          { id: "l5", title: "Cierre de novedades 2da quincena: 14h extras y 2 viáticos aprobados", process: "Novedades y Variables", status: "Completada", notes: "Archivo bancario validado sin diferencias.", date: "Hoy, 11:10" }
+        ]
+      },
+      {
+        id: "formacion",
+        badge: "Módulo 4",
+        tabName: "Formación (L&D)",
+        title: "Coordinador de Formación y Adiestramiento",
+        dept: "Desarrollo Organizacional",
+        desc: "Ejecuta el plan anual de capacitación (técnica, blandas, inducción, SSL), seguimiento por empleado, evaluación de eficacia y cálculo de cumplimiento.",
+        processes: ["Plan Anual L&D", "Asignación y Seguimiento", "Evaluación de Eficacia", "Certificados"],
+        responsibilities: [
+          { id: "f1", text: "Asignar cursos del plan anual con modalidad, facilitador, costo y horas académicas", done: true },
+          { id: "f2", text: "Recopilar certificados y aplicar evaluación de eficacia post-curso", done: false },
+          { id: "f3", text: "Monitorear % de cumplimiento del plan y horas acumuladas por trabajador", done: true }
+        ],
+        crmTitle: "Ejecución del Plan Anual de Formación",
+        crmSubtitle: "Cálculo automático de cumplimiento y horas académicas",
+        crmTag: "78.4% Cumplimiento",
+        crmType: "table",
+        crmHeaders: ["Curso", "Tipo", "Horas", "Asignados", "Estatus"],
+        crmRows: [
+          ["Ergonomía y Uso de EPP", "SSL", "4h", "32 empleados", "Completado (100%)"],
+          ["Excel Financiero Avanzado", "Técnica", "12h", "8 empleados", "En curso (65%)"],
+          ["Liderazgo Situacional", "Habilidades Blandas", "8h", "6 supervisores", "Pendiente"],
+          ["Inducción Corporativa Q4", "Inducción", "3h", "4 nuevos ingresos", "Completado (100%)"]
+        ],
+        defaultLogs: [
+          { id: "l6", title: "Carga de 32 certificados del taller Ergonomía y Uso de EPP", process: "Certificados", status: "Completada", notes: "Cumplimiento SSL actualizado al 100%.", date: "Ayer, 15:00" }
+        ]
+      },
+      {
+        id: "desempeno",
+        badge: "Módulo 5",
+        tabName: "Desempeño y Clima",
+        title: "Especialista de Desempeño y Clima",
+        dept: "Desarrollo Organizacional",
+        desc: "Gestiona ciclos de evaluación 90°, 180° y 360°, puntajes de competencias/objetivos, Planes de Desarrollo Individual (PDI) y riesgos psicosociales.",
+        processes: ["Evaluaciones 90°/180°/360°", "Planes de Desarrollo (PDI)", "Clima y Riesgos Psicosociales"],
+        responsibilities: [
+          { id: "d1", text: "Configurar período de evaluación y metodología (90°, 180°, 360°) por nivel", done: true },
+          { id: "d2", text: "Dar seguimiento a Planes de Desarrollo Individual (PDI) con jefes inmediatos", done: false },
+          { id: "d3", text: "Ejecutar monitoreo de clima y riesgos psicosociales", done: false }
+        ],
+        crmTitle: "Ciclo de Evaluaciones y Clima Organizacional",
+        crmSubtitle: "Avance de evaluaciones y seguimiento PDI",
+        crmTag: "Ciclo Semestral",
+        crmType: "table",
+        crmHeaders: ["Departamento", "Metodología", "Avance", "Puntaje Prom.", "PDI Activos"],
+        crmRows: [
+          ["Finanzas y Admin", "180°", "100% realizada", "4.3 / 5.0", "6 planes"],
+          ["Operaciones", "90°", "85% realizada", "3.9 / 5.0", "12 planes"],
+          ["Gerencia / Supervisión", "360°", "70% realizada", "4.5 / 5.0", "4 planes"]
+        ],
+        defaultLogs: [
+          { id: "l7", title: "Cierre de calibración 180° con Gerencia de Finanzas", process: "Evaluaciones 90°/180°/360°", status: "Completada", notes: "6 PDI generados y vinculados a cursos de L&D.", date: "Hoy, 10:00" }
+        ]
+      },
+      {
+        id: "ssl",
+        badge: "Módulo 6",
+        tabName: "Seguridad Laboral (SSL)",
+        title: "Oficial de Seguridad y Salud Laboral",
+        dept: "SSL / Servicio Médico",
+        desc: "Controla dotación de EPP/uniformes con firma de recepción, registro de accidentes, días de reposo, medidas correctivas y exámenes médicos.",
+        processes: ["Dotación y EPP", "Registro de Accidentes", "Medidas Correctivas", "Vigilancia Médica"],
+        responsibilities: [
+          { id: "s1", text: "Registrar entregas de EPP/uniformes por talla con fecha de renovación y firma", done: true },
+          { id: "s2", text: "Documentar incidentes/accidentes, días de reposo y cierre de medidas correctivas", done: true },
+          { id: "s3", text: "Controlar vigencia de exámenes médicos (preingreso, periódicos, egreso)", done: false }
+        ],
+        crmTitle: "Dotación EPP y Vigilancia Médica",
+        crmSubtitle: "Renovaciones próximas y estatus de exámenes ocupacionales",
+        crmTag: "LOPCYMAT",
+        crmType: "table",
+        crmHeaders: ["Colaborador", "EPP / Examen", "Talla / Tipo", "Próx. Renovación", "Estatus"],
+        crmRows: [
+          ["José Martínez · Planta", "Botas de seguridad", "Talla 42", "En 10 días", "Firmado"],
+          ["Elena Ruiz · Lab", "Examen Periódico", "Anual", "Vencido (5d)", "Pendiente cita"],
+          ["Pedro Silva · Almacén", "Incidente leve (mano)", "2 días reposo", "Medida: Guante anticorte", "Cerrado"]
+        ],
+        defaultLogs: [
+          { id: "l8", title: "Inspección de uso de EPP en área de Almacén y entrega de actas", process: "Dotación y EPP", status: "Completada", notes: "100% del personal con dotación vigente.", date: "Hoy, 08:15" }
+        ]
+      },
+      {
+        id: "relaciones",
+        badge: "Módulo 7",
+        tabName: "Relaciones y Egresos",
+        title: "Analista de Relaciones Laborales",
+        dept: "Relaciones Laborales",
+        desc: "Lleva el control disciplinario (amonestaciones, felicitaciones, permisos, actas) y el proceso de Offboarding (entrevista de salida, liquidación y paz y salvo).",
+        processes: ["Control Disciplinario", "Permisos y Actas", "Entrevista de Salida", "Liquidación y Paz y Salvo"],
+        responsibilities: [
+          { id: "rl1", text: "Registrar amonestaciones, felicitaciones, permisos y actas con respaldo digital", done: true },
+          { id: "rl2", text: "Aplicar entrevista de salida para clasificar causas reales de rotación", done: true },
+          { id: "rl3", text: "Validar paz y salvo (devolución de equipos/accesos) previo al pago de liquidación", done: false }
+        ],
+        crmTitle: "Casos Disciplinarios y Procesos de Offboarding",
+        crmSubtitle: "Seguimiento de egresos, paz y salvo y liquidaciones",
+        crmTag: "Offboarding",
+        crmType: "table",
+        crmHeaders: ["Colaborador", "Proceso", "Motivo / Detalle", "Paz y Salvo", "Liquidación"],
+        crmRows: [
+          ["Raúl Méndez · Ventas", "Egreso (Renuncia)", "Mejor oferta salarial", "Equipos devueltos", "En cálculo"],
+          ["Sofía Castro · Admin", "Felicitación", "Cierre fiscal sin errores", "—", "—"],
+          ["Jorge Díaz · Logística", "Amonestación escrita", "Inasistencia injustificada", "Acta firmada", "—"]
+        ],
+        defaultLogs: [
+          { id: "l9", title: "Entrevista de salida aplicada a Raúl Méndez y recepción de laptop", process: "Liquidación y Paz y Salvo", status: "En progreso", notes: "Falta firma de Finanzas para liberar liquidación.", date: "Hoy, 12:05" }
+        ]
+      },
+      {
+        id: "direccion",
+        badge: "Módulo 8",
+        tabName: "Dirección (KPIs)",
+        title: "Gerencia de Talento Humano y Dirección",
+        dept: "Dirección Ejecutiva",
+        desc: "Supervisa los 6 indicadores clave en tiempo real, valida presupuestos de nómina y audita el cumplimiento de labores documentadas por todo el equipo.",
+        processes: ["Revisión KPIs", "Presupuesto Nómina", "Auditoría de Labores", "Comité Ejecutivo"],
+        responsibilities: [
+          { id: "dir1", text: "Monitorear tiempo promedio de cobertura de vacantes e índice de rotación", done: true },
+          { id: "dir2", text: "Controlar desviación de costo total de nómina (real vs. presupuesto)", done: true },
+          { id: "dir3", text: "Revisar semanalmente el índice de ausentismo y cumplimiento de formación", done: false }
+        ],
+        crmTitle: "Resumen Ejecutivo de Indicadores Críticos",
+        crmSubtitle: "Alertas consolidadas de todos los departamentos",
+        crmTag: "Tiempo Real",
+        crmType: "table",
+        crmHeaders: ["KPI Estratégico", "Valor Actual", "Meta / Referencia", "Estado"],
+        crmRows: [
+          ["Tiempo promedio cobertura vacantes", "18.4 días", "&le; 21 días", "En meta"],
+          ["Contratos por vencer (30 días)", "5 contratos", "0 sin gestión", "Requiere acción"],
+          ["Índice de rotación mensual", "2.1%", "&lt; 3.0%", "Saludable"],
+          ["Costo nómina (Real vs Presupuesto)", "$48,250 vs $49,150", "&le; 100%", "Bajo presupuesto"]
+        ],
+        defaultLogs: [
+          { id: "l10", title: "Revisión mensual de costo de nómina vs presupuesto con Finanzas", process: "Presupuesto Nómina", status: "Completada", notes: "Desviación favorable del -1.8%.", date: "Ayer, 17:30" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "nucleoth_crm_state_v1";
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      const initial = { activeRoleId: "ats", responsibilities: {}, logs: {} };
+      ROLES.forEach(r => {
+        initial.responsibilities[r.id] = r.responsibilities.reduce((acc, item) => {
+          acc[item.id] = item.done;
+          return acc;
+        }, {});
+        initial.logs[r.id] = [...r.defaultLogs];
+      });
+      return initial;
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeroCounter();
+    }
+
+    function updateHeroCounter() {
+      const total = Object.values(state.logs).reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
+      document.getElementById("hero-total-logs").textContent = total;
+    }
+
+    function statusBadgeClass(status) {
+      if (status === "Completada") return "bg-[var(--success)]/15 text-[var(--success)]";
+      if (status === "En progreso") return "bg-[var(--primary)]/15 text-[var(--primary)]";
+      return "bg-[var(--warning)]/15 text-[var(--warning)]";
+    }
+
+    function renderRoleTabs() {
+      const container = document.getElementById("role-tabs");
+      container.innerHTML = ROLES.map(role => {
+        const isActive = role.id === state.activeRoleId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-role-id="${role.id}"
+            class="px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border ${
+              isActive
+                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+            }"
+          >
+            ${role.tabName}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeRoleId = btn.dataset.roleId;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderActiveRole() {
+      const role = ROLES.find(r => r.id === state.activeRoleId) || ROLES[0];
+
+      document.getElementById("role-badge").textContent = role.badge;
+      document.getElementById("role-dept").textContent = role.dept;
+      document.getElementById("role-title").textContent = role.title;
+      document.getElementById("role-desc").textContent = role.desc;
+
+      // Responsibilities
+      const respMap = state.responsibilities[role.id] || {};
+      const totalResp = role.responsibilities.length;
+      const doneResp = role.responsibilities.filter(r => respMap[r.id]).length;
+      const pct = totalResp ? Math.round((doneResp / totalResp) * 100) : 0;
+
+      document.getElementById("role-compliance-text").textContent = `${pct}%`;
+      document.getElementById("role-compliance-bar").style.width = `${pct}%`;
+      document.getElementById("resp-count").textContent = `${doneResp}/${totalResp} completadas`;
+
+      const respList = document.getElementById("responsibilities-list");
+      respList.innerHTML = role.responsibilities.map(item => {
+        const checked = !!respMap[item.id];
+        return `
+          <label class="flex items-start gap-3 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]/50 transition-colors">
+            <input type="checkbox" data-resp-id="${item.id}" ${checked ? "checked" : ""} class="mt-0.5 accent-[var(--primary)] rounded" />
+            <span class="text-xs leading-relaxed ${checked ? "line-through text-[var(--muted-foreground)]" : "text-[var(--foreground)]"}">
+              ${item.text}
+            </span>
+          </label>
+        `;
+      }).join("");
+
+      respList.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.responsibilities[role.id][cb.dataset.respId] = cb.checked;
+          saveState();
+          renderActiveRole();
+        });
+      });
+
+      // CRM Table
+      document.getElementById("crm-panel-title").textContent = role.crmTitle;
+      document.getElementById("crm-panel-subtitle").textContent = role.crmSubtitle;
+      document.getElementById("crm-panel-tag").textContent = role.crmTag;
+
+      const crmContent = document.getElementById("crm-panel-content");
+      crmContent.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              ${role.crmHeaders.map(h => `<th class="py-2 pr-3 font-medium whitespace-nowrap">${h}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            ${role.crmRows.map(row => `
+              <tr class="hover:bg-[var(--background)]/60">
+                ${row.map((cell, idx) => `<td class="py-2.5 pr-3 ${idx === 0 ? "font-medium" : "text-[var(--muted-foreground)]"} whitespace-nowrap">${cell}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      // Process Dropdown in Labor Form
+      const processSelect = document.getElementById("labor-process");
+      processSelect.innerHTML = role.processes.map(p => `<option value="${p}">${p}</option>`).join("");
+
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const role = ROLES.find(r => r.id === state.activeRoleId) || ROLES[0];
+      const filter = document.getElementById("log-filter").value;
+      const allLogs = state.logs[role.id] || [];
+      const filtered = filter === "ALL" ? allLogs : allLogs.filter(l => l.status === filter);
+
+      document.getElementById("log-count").textContent = allLogs.length;
+
+      const list = document.getElementById("labor-list");
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] py-4 text-center">No hay labores registradas con este filtro.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(log => `
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-xs font-semibold leading-snug">${log.title}</p>
+            <button type="button" data-delete-log="${log.id}" title="Eliminar registro"
+              class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 shrink-0">&times;</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs px-2 py-0.5 rounded font-medium ${statusBadgeClass(log.status)}">${log.status}</span>
+            <span class="text-xs text-[var(--muted-foreground)]">${log.process}</span>
+            <span class="text-xs text-[var(--muted-foreground)] ml-auto">${log.date}</span>
+          </div>
+          ${log.notes ? `<p class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]/60">${log.notes}</p>` : ""}
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-delete-log]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.logs[role.id] = state.logs[role.id].filter(l => l.id !== btn.dataset.deleteLog);
+          saveState();
+          renderLogs();
+        });
+      });
+    }
+
+    function renderModulesGrid() {
+      const grid = document.getElementById("modules-grid");
+      grid.innerHTML = ROLES.map(role => `
+        <button type="button" data-jump-role="${role.id}"
+          class="text-left p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors space-y-2 flex flex-col justify-between">
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold text-[var(--primary)]">${role.badge}</span>
+            <h3 class="text-sm font-bold">${role.tabName}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] line-clamp-3">${role.desc}</p>
+          </div>
+          <span class="text-xs font-medium text-[var(--foreground)] pt-2 inline-block">Abrir espacio &rarr;</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll("[data-jump-role]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeRoleId = btn.dataset.jumpRole;
+          saveState();
+          renderAll();
+          document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderAll() {
+      renderRoleTabs();
+      renderActiveRole();
+      updateHeroCounter();
+    }
+
+    // Form submit handler
+    document.getElementById("labor-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById("labor-title");
+      const processInput = document.getElementById("labor-process");
+      const statusInput = document.getElementById("labor-status");
+      const notesInput = document.getElementById("labor-notes");
+
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      const newLog = {
+        id: "log_" + Date.now(),
+        title,
+        process: processInput.value,
+        status: statusInput.value,
+        notes: notesInput.value.trim(),
+        date: `Hoy, ${timeStr}`
+      };
+
+      if (!state.logs[state.activeRoleId]) state.logs[state.activeRoleId] = [];
+      state.logs[state.activeRoleId].unshift(newLog);
+      saveState();
+
+      titleInput.value = "";
+      notesInput.value = "";
+      renderLogs();
+    });
+
+    document.getElementById("log-filter").addEventListener("change", renderLogs);
+
+    document.getElementById("btn-reset-demo").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      renderAll();
+    });
+
+    renderModulesGrid();
+    renderAll();
+  </script>
+</body>
+</html>
