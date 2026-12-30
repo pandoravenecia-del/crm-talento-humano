@@ -1,4 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    @keyframes synapseLeft {
+      0%, 100% { r: 2.6; opacity: 1; }
+      50% { r: 3.8; opacity: 0.55; }
+    }
+    @keyframes synapseRight {
+      0%, 100% { r: 3.8; opacity: 0.55; }
+      50% { r: 2.6; opacity: 1; }
+    }
+    @keyframes foldGlow {
+      0%, 100% { stroke-opacity: 0.55; }
+      50% { stroke-opacity: 1; }
+    }
+    .syn-left { animation: synapseLeft 2.2s ease-in-out infinite; }
+    .syn-right { animation: synapseRight 2.2s ease-in-out infinite; }
+    .fold-anim { animation: foldGlow 2.2s ease-in-out infinite; }
+  </style>
   <defs>
     <linearGradient id="brainDarkBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0f172a"/>
@@ -14,9 +31,9 @@
   <path d="M29 14c-6.5 0-11.5 4.2-12.5 10.2-2.6 1.5-4.5 4.3-4.5 7.6 0 3.2 1.7 6 4.2 7.5.7 5.5 5.4 9.7 11.3 9.7h1.5V14Z" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
   <!-- Right Hemisphere -->
   <path d="M35 14c6.5 0 11.5 4.2 12.5 10.2 2.6 1.5 4.5 4.3 4.5 7.6 0 3.2-1.7 6-4.2 7.5-.7 5.5-5.4 9.7-11.3 9.7H35V14Z" stroke="url(#brainAccent)" stroke-width="3.6" stroke-linejoin="round"/>
-  <!-- Minimalist neural folds & synapse nodes -->
-  <path d="M21 26c2.5 0 4 1.8 4 4.2" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M43 26c-2.5 0-4 1.8-4 4.2" stroke="url(#brainAccent)" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="22" cy="39" r="2.6" fill="#ffffff"/>
-  <circle cx="42" cy="39" r="2.6" fill="#5eead4"/>
+  <!-- Animated neural folds & synapse nodes -->
+  <path class="fold-anim" d="M21 26c2.5 0 4 1.8 4 4.2" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path class="fold-anim" d="M43 26c-2.5 0-4 1.8-4 4.2" stroke="url(#brainAccent)" stroke-width="3.2" stroke-linecap="round"/>
+  <circle class="syn-left" cx="22" cy="39" r="2.6" fill="#ffffff"/>
+  <circle class="syn-right" cx="42" cy="39" r="2.6" fill="#5eead4"/>
 </svg>

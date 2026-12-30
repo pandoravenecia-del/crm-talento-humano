@@ -59,6 +59,36 @@
     .animate-float-slow {
       animation: floatNode 3.6s ease-in-out infinite;
     }
+    @keyframes synapseLeft {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.42); opacity: 0.55; }
+    }
+    @keyframes synapseRight {
+      0%, 100% { transform: scale(1.42); opacity: 0.55; }
+      50% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes foldGlow {
+      0%, 100% { stroke-opacity: 0.55; }
+      50% { stroke-opacity: 1; }
+    }
+    .syn-left, .syn-right {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .syn-left { animation: synapseLeft 2.2s ease-in-out infinite; }
+    .syn-right { animation: synapseRight 2.2s ease-in-out infinite; }
+    .fold-anim { animation: foldGlow 2.2s ease-in-out infinite; }
+    .brain-logo-badge {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .brain-logo-badge:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.35);
+    }
+    .brain-logo-badge:hover .syn-left,
+    .brain-logo-badge:hover .syn-right {
+      animation-duration: 0.9s;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -67,15 +97,15 @@
   <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Brain SVG Logo -->
-        <div class="w-9 h-9 rounded-xl bg-[#0f172a] text-white flex items-center justify-center shrink-0 shadow-sm border border-[var(--border)]">
+        <!-- Animated Brain SVG Logo -->
+        <div class="brain-logo-badge w-9 h-9 rounded-xl bg-[#0f172a] text-white flex items-center justify-center shrink-0 shadow-sm border border-[var(--border)]">
           <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" aria-hidden="true">
             <path d="M29 14c-6.5 0-11.5 4.2-12.5 10.2-2.6 1.5-4.5 4.3-4.5 7.6 0 3.2 1.7 6 4.2 7.5.7 5.5 5.4 9.7 11.3 9.7h1.5V14Z" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
             <path d="M35 14c6.5 0 11.5 4.2 12.5 10.2 2.6 1.5 4.5 4.3 4.5 7.6 0 3.2-1.7 6-4.2 7.5-.7 5.5-5.4 9.7-11.3 9.7H35V14Z" stroke="#2dd4bf" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M21 26c2.5 0 4 1.8 4 4.2" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M43 26c-2.5 0-4 1.8-4 4.2" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="22" cy="39" r="2.8" fill="#ffffff"/>
-            <circle cx="42" cy="39" r="2.8" fill="#2dd4bf"/>
+            <path class="fold-anim" d="M21 26c2.5 0 4 1.8 4 4.2" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <path class="fold-anim" d="M43 26c-2.5 0-4 1.8-4 4.2" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round"/>
+            <circle class="syn-left" cx="22" cy="39" r="2.8" fill="#ffffff"/>
+            <circle class="syn-right" cx="42" cy="39" r="2.8" fill="#2dd4bf"/>
           </svg>
         </div>
         <div class="truncate">
@@ -149,10 +179,17 @@
               <line x1="180" y1="78" x2="306" y2="128" class="animate-flow-dash" />
             </g>
 
-            <!-- Central Brain Hub -->
-            <circle cx="180" cy="78" r="28" fill="var(--primary)" fill-opacity="0.16" class="animate-brain-pulse" />
-            <circle cx="180" cy="78" r="21" fill="var(--primary)" />
-            <text x="180" y="82" text-anchor="middle" fill="var(--primary-foreground)" font-size="12" font-weight="700">Brain</text>
+            <!-- Central Animated Brain Logo Hub -->
+            <circle cx="180" cy="78" r="30" fill="var(--primary)" fill-opacity="0.18" class="animate-brain-pulse" />
+            <rect x="157" y="55" width="46" height="46" rx="12" fill="#0f172a" stroke="var(--primary)" stroke-width="1.5" />
+            <g transform="translate(159, 57) scale(0.66)">
+              <path d="M29 14c-6.5 0-11.5 4.2-12.5 10.2-2.6 1.5-4.5 4.3-4.5 7.6 0 3.2 1.7 6 4.2 7.5.7 5.5 5.4 9.7 11.3 9.7h1.5V14Z" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" fill="none"/>
+              <path d="M35 14c6.5 0 11.5 4.2 12.5 10.2 2.6 1.5 4.5 4.3 4.5 7.6 0 3.2-1.7 6-4.2 7.5-.7 5.5-5.4 9.7-11.3 9.7H35V14Z" stroke="#2dd4bf" stroke-width="4" stroke-linejoin="round" fill="none"/>
+              <path class="fold-anim" d="M21 26c2.5 0 4 1.8 4 4.2" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path class="fold-anim" d="M43 26c-2.5 0-4 1.8-4 4.2" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <circle class="syn-left" cx="22" cy="39" r="2.8" fill="#ffffff"/>
+              <circle class="syn-right" cx="42" cy="39" r="2.8" fill="#2dd4bf"/>
+            </g>
 
             <!-- 8 Role Nodes -->
             <g font-size="10" font-weight="600" fill="var(--foreground)">
