@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0f766e"/>
-  <path d="M32 14c-5.6 0-10 4-10 9.2 0 .8.2 1.6.4 2.4-3.2 1.4-5.4 4.4-5.4 8 0 3.6 2 6.6 5 8.2-.2.8-.4 1.6-.4 2.6 0 4.2 3.4 7.6 7.6 7.6 1.2 0 2.2-.2 2.8-.6" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 14c5.6 0 10 4 10 9.2 0 .8-.2 1.6-.4 2.4 3.2 1.4 5.4 4.4 5.4 8 0 3.6-2 6.6-5 8.2.2.8.4 1.6.4 2.6 0 4.2-3.4 7.6-7.6 7.6-1.2 0-2.2-.2-2.8-.6" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 14v38" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="24" cy="28" r="2.4" fill="#ffffff"/>
-  <circle cx="40" cy="28" r="2.4" fill="#ffffff"/>
-  <circle cx="32" cy="34" r="2.8" fill="#ffffff"/>
+  <defs>
+    <linearGradient id="brainBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#brainBg)"/>
+  <!-- Bold minimalist neural-B / dual hemisphere silhouette -->
+  <path d="M20 17h11.5c5.2 0 9.5 3.4 9.5 8 0 2.8-1.6 5.1-4.1 6.4 3.1 1.3 5.1 4 5.1 7.3 0 4.9-4.4 8.3-10 8.3H20V17Z" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Central vertical neural axis -->
+  <path d="M20 17v30" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Inner synapse bridge -->
+  <path d="M20 32h12" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Signature 4-point spark / neural node -->
+  <path d="M46 14l1.6 3.9L51.5 19.5l-3.9 1.6L46 25l-1.6-3.9-3.9-1.6 3.9-1.6L46 14Z" fill="#ffffff"/>
 </svg>
