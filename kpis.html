@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain — Dashboard Gerencial y KPIs en Tiempo Real</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <header id="site-header"></header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+        <a href="index.html" class="hover:text-[var(--foreground)] transition-colors">&larr; Volver al Inicio</a>
+        <span>/</span>
+        <span class="text-[var(--foreground)] font-medium">Dashboard Gerencial (KPIs)</span>
+      </div>
+      <a href="direccion.html" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+        Abrir Bitácora de Dirección &rarr;
+      </a>
+    </div>
+
+    <!-- Real-time KPIs Section -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-6 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Dashboard Gerencial — KPIs en Tiempo Real</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            Consolidado automático alimentado por la operación diaria de los 9 módulos de Weppa &amp; Ofimak.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-[var(--success)]">Sincronizado con subpáginas</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="ats.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Tiempo promedio cobertura</span>
+            <span class="text-xs font-medium text-[var(--success)]">-3d vs ant.</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">18.4 días</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-1)]" style="width: 72%"></div>
+          </div>
+        </a>
+
+        <a href="ats.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Postulantes en Portal Propio</span>
+            <span class="text-xs font-medium text-[var(--primary)]">BD Digital</span>
+          </div>
+          <p id="kpi-portal-applicants" class="text-2xl font-bold tabular-nums">0 candidatos</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--primary)]" style="width: 68%"></div>
+          </div>
+        </a>
+
+        <a href="personal.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Contratos por vencer (30d)</span>
+            <span class="text-xs font-medium text-[var(--warning)]">2 críticos (&le;5d)</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">5 contratos</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--warning)]" style="width: 40%"></div>
+          </div>
+        </a>
+
+        <a href="relaciones.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Índice de rotación mensual</span>
+            <span class="text-xs font-medium text-[var(--success)]">Meta &lt;3%</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">2.1%</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-2)]" style="width: 21%"></div>
+          </div>
+        </a>
+
+        <a href="formacion.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">% Cumplimiento formación</span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">142h ejec.</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">78.4%</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-3)]" style="width: 78.4%"></div>
+          </div>
+        </a>
+
+        <a href="nomina.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Costo nómina (Real vs Presup.)</span>
+            <span class="text-xs font-medium text-[var(--success)]">-1.8%</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">$48,250 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ $49,150</span></p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-4)]" style="width: 98.2%"></div>
+          </div>
+        </a>
+
+        <a href="bienestar.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Presupuesto Bienestar (Anual)</span>
+            <span id="kpi-bienestar-diff" class="text-xs font-medium text-[var(--muted-foreground)]">YoY</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums"><span id="kpi-bienestar-current">$0</span> <span class="text-xs font-normal text-[var(--muted-foreground)]">vs <span id="kpi-bienestar-prev">$0</span></span></p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-5)]" style="width: 82%"></div>
+          </div>
+        </a>
+
+        <a href="ssl.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Índice de ausentismo laboral</span>
+            <span class="text-xs font-medium text-[var(--warning)]">3 reposos</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums">3.4%</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--warning)]" style="width: 34%"></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Live Compliance & Activity Breakdown Across All 9 Roles -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">Avance de Responsabilidades y Bitácora por Cargo</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Haz clic en cualquier cargo para auditar sus registros y labores documentadas.</p>
+        </div>
+        <span id="kpi-total-logs" class="text-xs font-semibold text-[var(--primary)]"></span>
+      </div>
+      <div id="roles-compliance-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/brain-data.js"></script>
+  <script>
+    (function () {
+      const { ROLES, escapeHtml, formatUSD, loadState, renderHeader, renderFooter } = window.BRAIN_DATA;
+      renderHeader("kpis");
+      renderFooter();
+
+      const state = loadState();
+      const applicants = state.applicants || [];
+      const quotes = state.bienestarQuotes || [];
+      const prevTotal = quotes.reduce((s, q) => s + (Number(q.prevYear) || 0), 0);
+      const currTotal = quotes.reduce((s, q) => s + (Number(q.currentQuote) || 0), 0);
+      const diffPct = prevTotal > 0 ? (((currTotal - prevTotal) / prevTotal) * 100).toFixed(1) : "0.0";
+      const diffSign = currTotal >= prevTotal ? "+" : "";
+
+      document.getElementById("kpi-portal-applicants").textContent = `${applicants.length} candidatos`;
+      document.getElementById("kpi-bienestar-current").textContent = formatUSD(currTotal);
+      document.getElementById("kpi-bienestar-prev").textContent = formatUSD(prevTotal);
+      document.getElementById("kpi-bienestar-diff").textContent = `${diffSign}${diffPct}% vs ant.`;
+
+      const totalLogs = Object.values(state.logs || {}).reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
+      document.getElementById("kpi-total-logs").textContent = `${totalLogs} labores documentadas en total`;
+
+      const grid = document.getElementById("roles-compliance-grid");
+      grid.innerHTML = ROLES.map(role => {
+        const respMap = (state.responsibilities && state.responsibilities[role.id]) || {};
+        const totalResp = role.responsibilities.length;
+        const doneResp = role.responsibilities.filter(r => respMap[r.id]).length;
+        const pct = totalResp ? Math.round((doneResp / totalResp) * 100) : 0;
+        const logCount = (state.logs && state.logs[role.id] ? state.logs[role.id].length : 0);
+
+        return `
+          <a href="${role.page}" class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2.5 block">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(role.badge)}</span>
+              <span class="text-xs font-bold tabular-nums">${pct}%</span>
+            </div>
+            <h3 class="text-sm font-bold">${escapeHtml(role.tabName)}</h3>
+            <div class="w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full bg-[var(--primary)]" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>${doneResp}/${totalResp} responsabilidades</span>
+              <span>${logCount} labores</span>
+            </div>
+          </a>
+        `;
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

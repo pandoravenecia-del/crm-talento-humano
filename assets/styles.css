@@ -1,0 +1,115 @@
+:root {
+  --background: #f8fafc;
+  --card: #ffffff;
+  --foreground: #0f172a;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --accent: #f1f5f9;
+  --success: #15803d;
+  --warning: #b45309;
+  --error: #b91c1c;
+  --chart-1: #0f766e;
+  --chart-2: #0284c7;
+  --chart-3: #2563eb;
+  --chart-4: #0d9488;
+  --chart-5: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes brainPulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.14); opacity: 0.2; }
+}
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatNode {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes synapseLeft {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.42); opacity: 0.55; }
+}
+
+@keyframes synapseRight {
+  0%, 100% { transform: scale(1.42); opacity: 0.55; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes foldGlow {
+  0%, 100% { stroke-opacity: 0.55; }
+  50% { stroke-opacity: 1; }
+}
+
+.animate-brain-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brainPulse 2.8s ease-in-out infinite;
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 4 4;
+  animation: flowDash 1.6s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease-out both;
+}
+
+.animate-float-slow {
+  animation: floatNode 3.6s ease-in-out infinite;
+}
+
+.syn-left, .syn-right {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.syn-left {
+  animation: synapseLeft 2.2s ease-in-out infinite;
+}
+
+.syn-right {
+  animation: synapseRight 2.2s ease-in-out infinite;
+}
+
+.fold-anim {
+  animation: foldGlow 2.2s ease-in-out infinite;
+}
+
+.brain-logo-badge {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brain-logo-badge:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 16px rgba(45, 212, 191, 0.35);
+}
+
+.brain-logo-badge:hover .syn-left,
+.brain-logo-badge:hover .syn-right {
+  animation-duration: 0.9s;
+}

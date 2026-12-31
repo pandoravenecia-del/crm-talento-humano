@@ -1,15 +1,20 @@
 # Brain — CRM de Talento Humano por Roles (Weppa & Ofimak)
 
-Landing page interactiva y espacio operativo tipo CRM diseñado para segmentar roles de oficina en Talento Humano y Finanzas, controlar sus responsabilidades y documentar labores diarias.
+Plataforma multipágina de Talento Humano y Finanzas con landing principal y subpáginas dedicadas para cada cargo de oficina, portal público de postulación y dashboard gerencial de KPIs.
 
-## Módulos y Roles Incluidos (9 Módulos)
+## Estructura de Páginas
 
-1. **Reclutamiento, Portal de Empleo Propio (ATS) & Onboarding** (Publicación de vacantes con links compartibles para redes/WhatsApp, formulario público de postulación, base de datos digital de candidatos y pipeline de 9 estados)
-2. **Administración de Personal y Contratación** (Expediente maestro, alertas 30/15/5 días, recaudos)
-3. **Nómina, Compensación y Beneficios** (Multimoneda, novedades, IVSS, FAOV, INCES, MINTRA)
-4. **Formación y Adiestramiento (L&D / DNA)**
-5. **Evaluación del Desempeño y Clima** (90°/180°/360°, PDI, riesgos psicosociales)
-6. **Seguridad y Salud Laboral (SSL)** (EPP, accidentes, vigilancia médica)
-7. **Relaciones Laborales y Egresos (Offboarding)** (Disciplinario, entrevista de salida, liquidación y paz y salvo)
-8. **Bienestar Laboral** (Eventos corporativos y beneficios no salariales: Día del Trabajador, Día de las Madres/Padre, Útiles Escolares, Bolsas y Fiesta de Navidad, archivo centralizado de cotizaciones y comparativa de gasto interanual)
-9. **Dirección / Gerencia** (Dashboard de KPIs en tiempo real)
+- `index.html` — Landing page principal, pulso operativo y directorio de cargos
+- `portal-empleo.html` — **Portal Público de Empleo** (links compartibles para redes/WhatsApp y formulario conectado a la Base de Datos Digital)
+- `kpis.html` — **Dashboard Gerencial** (8 KPIs en tiempo real y avance de responsabilidades por cargo)
+
+### Subpáginas por Cargo / Módulo
+1. `ats.html` — **Reclutamiento, Portal de Empleo (ATS) & Onboarding**
+2. `personal.html` — **Administración de Personal y Contratos** (Expediente maestro, alertas 30/15/5 días, recaudos)
+3. `nomina.html` — **Nómina, Compensación y Beneficios** (Multimoneda, novedades, IVSS, FAOV, INCES, MINTRA)
+4. `formacion.html` — **Formación y Adiestramiento (L&D / DNA)**
+5. `desempeno.html` — **Evaluación del Desempeño y Clima** (90°/180°/360°, PDI, riesgos psicosociales)
+6. `ssl.html` — **Seguridad y Salud Laboral (SSL)** (EPP, accidentes, vigilancia médica)
+7. `relaciones.html` — **Relaciones Laborales y Egresos (Offboarding)** (Disciplinario, entrevista de salida, liquidación y paz y salvo)
+8. `bienestar.html` — **Bienestar Laboral** (Eventos corporativos, beneficios no salariales, archivo centralizado de cotizaciones y comparativa anual)
+9. `direccion.html` — **Dirección / Gerencia** (Supervisión ejecutiva y auditoría de labores)
