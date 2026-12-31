@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brain — CRM de Talento Humano y Gestión de Labores por Rol</title>
+  <meta name="description" content="Centro de comando operativo de Talento Humano y Finanzas para Weppa & Ofimak: bandeja de acciones, organigrama por departamentos, workflows y acceso a los 9 cargos." />
+  <title>Brain — Centro de Comando de Talento Humano (Weppa &amp; Ofimak)</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="assets/styles.css" />
@@ -12,9 +13,9 @@
 
   <header id="site-header"></header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
 
-    <!-- Hero Section -->
+    <!-- Hero Section (Preserves Weppa & Ofimak Lockup + 9-Node Neural Hub) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-4 px-4 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
@@ -26,10 +27,10 @@
           Plataforma Integral Hire-to-Retire + Portal de Empleo
         </p>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
-          Segmenta roles de oficina, controla responsabilidades y documenta cada labor en tiempo real.
+          Un centro de comando claro para roles, objetivos y labores mensuales.
         </h1>
         <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
-          Un CRM diseñado para equipos de Talento Humano y Finanzas de Weppa &amp; Ofimak: cada cargo cuenta con su propia subpágina operativa, portal propio de postulación con base de datos digital, archivo de cotizaciones de Bienestar Laboral con comparativa anual y bitácora diaria.
+          Diseñado para Talento Humano y Finanzas de Weppa &amp; Ofimak: bandeja centralizada de pendientes, herramientas operativas en cada cargo, historial mensual de evidencias, flujos encadenados entre áreas e informe ejecutivo de KPIs con 14 reportes para los dueños.
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a href="#modulos" class="px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90 transition-opacity">
@@ -39,7 +40,7 @@
             Portal de Empleo
           </a>
           <a href="kpis.html" class="px-4 py-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm font-medium hover:bg-[var(--accent)] transition-colors">
-            Dashboard KPIs
+            Informe para Dueños
           </a>
         </div>
       </div>
@@ -49,14 +50,13 @@
         <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
           <div>
             <p class="text-xs text-[var(--muted-foreground)]">Ecosistema Brain Conectado</p>
-            <p class="text-base font-semibold">Pulso Operativo Hoy</p>
+            <p id="hero-month-heading" class="text-base font-semibold">Pulso Operativo del Mes</p>
           </div>
           <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-[var(--accent)] text-[var(--foreground)]">
-            9 Subpáginas Activas
+            9 Cargos Activos
           </span>
         </div>
 
-        <!-- Animated Neural Hub SVG (Each Node Links to Its Subpage) -->
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
           <svg viewBox="0 0 360 162" class="w-full h-auto" role="img" aria-label="Animación de red neuronal Brain conectando los 9 roles de oficina">
             <g stroke="var(--primary)" stroke-opacity="0.45" stroke-width="1.5" fill="none">
@@ -71,7 +71,6 @@
               <line x1="180" y1="78" x2="321" y2="136" class="animate-flow-dash" />
             </g>
 
-            <!-- Central Animated Brain Logo Hub -->
             <circle cx="180" cy="78" r="30" fill="var(--primary)" fill-opacity="0.18" class="animate-brain-pulse" />
             <rect x="157" y="55" width="46" height="46" rx="12" fill="#0f172a" stroke="var(--primary)" stroke-width="1.5" />
             <g transform="translate(159, 57) scale(0.66)">
@@ -83,11 +82,10 @@
               <circle class="syn-right" cx="42" cy="39" r="2.8" fill="#2dd4bf"/>
             </g>
 
-            <!-- 9 Clickable Role Nodes -->
             <g font-size="10" font-weight="600" fill="var(--foreground)">
               <a href="ats.html"><g class="animate-float-slow">
-                <rect x="16" y="14" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--primary)" />
-                <text x="50" y="29" text-anchor="middle">ATS + Portal</text>
+                <rect x="10" y="14" width="76" height="22" rx="6" fill="var(--card)" stroke="var(--primary)" />
+                <text x="48" y="29" text-anchor="middle">ATS + Portal</text>
               </g></a>
               <a href="personal.html"><g class="animate-float-slow" style="animation-delay: 0.4s">
                 <rect x="102" y="8" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
@@ -127,47 +125,91 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <a href="ats.html" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors block">
+          <a href="ats.html#herramientas" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors block">
             <p class="text-xs text-[var(--muted-foreground)]">Postulantes en Portal</p>
             <p id="hero-total-applicants" class="text-xl font-bold tabular-nums mt-0.5">0</p>
-            <p class="text-xs text-[var(--success)] mt-0.5">Ver Base de Datos &rarr;</p>
+            <p class="text-xs text-[var(--success)] mt-0.5">Ver Kanban ATS &rarr;</p>
           </a>
-          <a href="personal.html" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors block">
-            <p class="text-xs text-[var(--muted-foreground)]">Contratos por Vencer</p>
-            <p class="text-xl font-bold tabular-nums mt-0.5">5 alertas</p>
-            <p class="text-xs text-[var(--warning)] mt-0.5">Ventana 30 / 15 / 5d &rarr;</p>
+          <a href="#requiere-accion" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors block">
+            <p class="text-xs text-[var(--muted-foreground)]">Requiere tu Acción</p>
+            <p id="hero-total-actions" class="text-xl font-bold tabular-nums mt-0.5">0 alertas</p>
+            <p class="text-xs text-[var(--warning)] mt-0.5">Revisar bandeja &rarr;</p>
           </a>
-          <a href="bienestar.html" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors block">
+          <a href="bienestar.html#herramientas" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors block">
             <p class="text-xs text-[var(--muted-foreground)]">Bienestar y Eventos</p>
             <p id="hero-total-quotes" class="text-xl font-bold tabular-nums mt-0.5">0 cotiz.</p>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Comparativa anual &rarr;</p>
           </a>
           <a href="kpis.html" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors block">
-            <p class="text-xs text-[var(--muted-foreground)]">Labores Documentadas</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Labores del Mes</p>
             <p id="hero-total-logs" class="text-xl font-bold tabular-nums mt-0.5">0</p>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Ver KPIs globales &rarr;</p>
+            <p id="hero-global-index" class="text-xs text-[var(--primary)] font-medium mt-0.5">Índice global: —</p>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 9-Role Directory: Each Button Opens Its Dedicated Subpage -->
-    <section id="modulos" class="space-y-5 scroll-mt-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Selecciona tu Cargo o Módulo</h2>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
-            Cada botón abre una subpágina independiente con las responsabilidades, registros CRM y bitácora de labores de ese rol.
-          </p>
+    <!-- Operational Command Center (PeopleForce-Inspired) -->
+    <section id="requiere-accion" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-16">
+      <!-- Left: Requiere tu acción -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Centro de Atención Prioritaria</p>
+            <h2 class="text-lg font-bold mt-0.5">Requiere tu acción</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Contratos, parafiscales, liquidaciones, tareas entre áreas y objetivos en rojo en un solo lugar.</p>
+          </div>
+          <span id="action-total-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--accent)] text-[var(--foreground)] tabular-nums">0 pendientes</span>
         </div>
-        <a href="kpis.html" class="text-xs font-semibold text-[var(--primary)] hover:underline">
-          Ver tablero consolidado de KPIs &rarr;
-        </a>
+
+        <div id="action-filter-chips" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar pendientes"></div>
+
+        <div id="action-items-list" class="space-y-2 max-h-[430px] overflow-y-auto pr-1"></div>
       </div>
 
-      <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Populated by JS with direct links to each role .html subpage -->
+      <!-- Right: Quién está fuera + Workflows Activos -->
+      <div class="lg:col-span-5 space-y-6 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+            <div>
+              <h2 class="text-sm font-bold">Quién está fuera</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Vacaciones, reposos y permisos activos o próximos</p>
+            </div>
+            <a href="personal.html#herramientas" class="text-xs font-semibold text-[var(--primary)] hover:underline whitespace-nowrap">Cronología &rarr;</a>
+          </div>
+          <div id="who-out-list" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+            <div>
+              <h2 class="text-sm font-bold">Workflows Activos (Engranaje)</h2>
+              <p id="wf-card-subtitle" class="text-xs text-[var(--muted-foreground)]">Ejecución de cadenas entre departamentos</p>
+            </div>
+            <a href="kpis.html#reportes" class="text-xs font-semibold text-[var(--primary)] hover:underline whitespace-nowrap">Reportes &rarr;</a>
+          </div>
+          <div id="workflows-summary-list" class="space-y-2.5"></div>
+        </div>
       </div>
+    </section>
+
+    <!-- 9-Role Directory & Org Chart Switcher -->
+    <section id="modulos" class="space-y-5 scroll-mt-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Explora por Cargo o Departamento</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Cada subpágina incluye objetivos del mes, herramientas operativas editables, historial mensual y coordinación con otros cargos.
+          </p>
+        </div>
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 shrink-0" role="group" aria-label="Vista de la estructura">
+          <button type="button" id="view-btn-roles" class="px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">9 Cargos Operativos</button>
+          <button type="button" id="view-btn-org" class="px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Organigrama por Departamentos</button>
+        </div>
+      </div>
+
+      <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="org-chart-view" class="hidden space-y-6"></div>
     </section>
 
     <!-- Quick Access Strip for Dedicated External/Executive Subpages -->
@@ -177,7 +219,7 @@
           <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Acceso Público Externo</span>
           <h3 class="text-lg font-bold">Portal de Empleo — Weppa &amp; Ofimak</h3>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-            Subpágina abierta al público para difundir el link de vacantes en WhatsApp, LinkedIn y redes sociales. Cada postulación ingresa automáticamente a la Base de Datos Digital de <a href="ats.html" class="underline text-[var(--foreground)]">Reclutamiento (ATS)</a>.
+            Subpágina abierta al público para difundir el link de vacantes en WhatsApp, LinkedIn y redes. Cada postulación entra automáticamente al tablero Kanban de <a href="ats.html#herramientas" class="underline text-[var(--foreground)]">Reclutamiento (ATS)</a>.
           </p>
         </div>
         <div>
@@ -189,15 +231,15 @@
 
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4">
         <div class="space-y-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Vista Ejecutiva</span>
-          <h3 class="text-lg font-bold">Dashboard Gerencial de KPIs</h3>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Vista Ejecutiva para Dueños</span>
+          <h3 class="text-lg font-bold">Informe Mensual de KPIs y 14 Reportes</h3>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-            Subpágina dedicada con los 8 indicadores clave en tiempo real (cobertura, postulantes, contratos por vencer, rotación, formación, nómina, presupuesto de Bienestar Laboral y ausentismo) más el avance por cada cargo.
+            Resumen mensual intuitivo y técnico: diagnóstico automático de logros y riesgos, titularidad de los 27+ objetivos SMART, auditoría por cargo, gráficas temporales y exportación CSV / PDF.
           </p>
         </div>
         <div>
           <a href="kpis.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-semibold hover:border-[var(--primary)] transition-colors">
-            Abrir subpágina de KPIs &rarr;
+            Abrir Informe para Dueños &rarr;
           </a>
         </div>
       </div>
@@ -208,45 +250,8 @@
   <footer id="site-footer"></footer>
 
   <script src="assets/brain-data.js"></script>
-  <script>
-    (function () {
-      const { ROLES, escapeHtml, loadState, renderHeader, renderFooter } = window.BRAIN_DATA;
-      renderHeader("home");
-      renderFooter();
-
-      const state = loadState();
-      const totalLogs = Object.values(state.logs || {}).reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
-      document.getElementById("hero-total-logs").textContent = totalLogs;
-      document.getElementById("hero-total-applicants").textContent = (state.applicants || []).length;
-      document.getElementById("hero-total-quotes").textContent = `${(state.bienestarQuotes || []).length} cotiz.`;
-
-      const grid = document.getElementById("modules-grid");
-      grid.innerHTML = ROLES.map(role => {
-        const respMap = (state.responsibilities && state.responsibilities[role.id]) || {};
-        const totalResp = role.responsibilities.length;
-        const doneResp = role.responsibilities.filter(r => respMap[r.id]).length;
-        const pct = totalResp ? Math.round((doneResp / totalResp) * 100) : 0;
-        const logCount = (state.logs && state.logs[role.id] ? state.logs[role.id].length : 0);
-
-        return `
-          <a href="${role.page}"
-            class="group text-left p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-all space-y-3 flex flex-col justify-between shadow-xs hover:shadow-sm">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(role.badge)}</span>
-                <span class="text-xs font-medium px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">${pct}% avance</span>
-              </div>
-              <h3 class="text-base font-bold group-hover:text-[var(--primary)] transition-colors">${escapeHtml(role.tabName)}</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(role.desc)}</p>
-            </div>
-            <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
-              <span class="text-[var(--muted-foreground)]">${logCount} labores registradas</span>
-              <span class="font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">Abrir subpágina &rarr;</span>
-            </div>
-          </a>
-        `;
-      }).join("");
-    })();
-  </script>
+  <script src="assets/brain-model.js"></script>
+  <script src="assets/role-tools.js"></script>
+  <script src="assets/index-page.js"></script>
 </body>
 </html>

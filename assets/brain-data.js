@@ -439,6 +439,8 @@ window.BRAIN_DATA = (function () {
 
   return {
     ROLES,
+    _baseInitialState: getInitialState,
+    _legacyStorageKey: STORAGE_KEY,
     escapeHtml,
     formatUSD,
     loadState,
