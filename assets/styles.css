@@ -113,3 +113,12 @@ html {
 .brain-logo-badge:hover .syn-right {
   animation-duration: 0.9s;
 }
+
+@media print {
+  header, footer, #btn-reset-kpis, #btn-print-report, #new-kpi-form {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

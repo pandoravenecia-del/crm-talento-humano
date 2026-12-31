@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brain — Dashboard Gerencial y KPIs en Tiempo Real</title>
+  <title>Brain — Informe Ejecutivo de KPIs, Semáforo y Desempeño</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="assets/styles.css" />
@@ -12,128 +12,213 @@
   <header id="site-header"></header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+    <!-- Top Breadcrumb & Actions -->
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
         <a href="index.html" class="hover:text-[var(--foreground)] transition-colors">&larr; Volver al Inicio</a>
         <span>/</span>
-        <span class="text-[var(--foreground)] font-medium">Dashboard Gerencial (KPIs)</span>
+        <span class="text-[var(--foreground)] font-medium">Informe Detallado de KPIs</span>
       </div>
-      <a href="direccion.html" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
-        Abrir Bitácora de Dirección &rarr;
-      </a>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btn-reset-kpis" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          Restaurar metas demo
+        </button>
+        <button type="button" id="btn-print-report" class="text-xs px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition-opacity cursor-pointer">
+          Imprimir / Guardar PDF
+        </button>
+      </div>
     </div>
 
-    <!-- Real-time KPIs Section -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-6 animate-fade-up">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+    <!-- Executive Traffic-Light Health Summary -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5 animate-fade-up">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Dashboard Gerencial — KPIs en Tiempo Real</h1>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Balanced Scorecard · Talento Humano Weppa &amp; Ofimak</p>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-0.5">Informe Ejecutivo de KPIs, Objetivos y Desempeño</h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-            Consolidado automático alimentado por la operación diaria de los 9 módulos de Weppa &amp; Ofimak.
+            Seguimiento de objetivos establecidos vs. cumplidos bajo esquema de semáforo (Verde &ge; 90%, Amarillo 75–89%, Rojo &lt; 75%) y estadísticas de desempeño en el tiempo.
           </p>
         </div>
-        <span class="text-xs font-medium text-[var(--success)]">Sincronizado con subpáginas</span>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="text-right">
+            <p class="text-xs text-[var(--muted-foreground)]">Índice Global de Cumplimiento</p>
+            <p id="summary-score" class="text-2xl font-bold tabular-nums">0%</p>
+          </div>
+          <div class="w-24 h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="summary-score-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="ats.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Tiempo promedio cobertura</span>
-            <span class="text-xs font-medium text-[var(--success)]">-3d vs ant.</span>
-          </div>
-          <p class="text-2xl font-bold tabular-nums">18.4 días</p>
-          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--chart-1)]" style="width: 72%"></div>
-          </div>
-        </a>
+      <!-- Traffic Light Filter Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <button type="button" data-traffic-filter="ALL" class="ring-2 ring-[var(--primary)] text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-all cursor-pointer">
+          <p class="text-xs text-[var(--muted-foreground)]">Todos los Objetivos</p>
+          <p id="summary-total" class="text-xl font-bold tabular-nums mt-1">0 objetivos</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Ver scorecard completo</p>
+        </button>
 
-        <a href="ats.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Postulantes en Portal Propio</span>
-            <span class="text-xs font-medium text-[var(--primary)]">BD Digital</span>
+        <button type="button" data-traffic-filter="green" class="text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--success)] transition-all cursor-pointer">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span>
+            <p class="text-xs font-semibold text-[var(--success)]">Verde · Cumplido</p>
           </div>
-          <p id="kpi-portal-applicants" class="text-2xl font-bold tabular-nums">0 candidatos</p>
-          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--primary)]" style="width: 68%"></div>
-          </div>
-        </a>
+          <p id="summary-green" class="text-2xl font-bold tabular-nums mt-1">0</p>
+          <p class="text-xs text-[var(--muted-foreground)]">&ge; 90% de la meta</p>
+        </button>
 
-        <a href="personal.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Contratos por vencer (30d)</span>
-            <span class="text-xs font-medium text-[var(--warning)]">2 críticos (&le;5d)</span>
+        <button type="button" data-traffic-filter="yellow" class="text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--warning)] transition-all cursor-pointer">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)]"></span>
+            <p class="text-xs font-semibold text-[var(--warning)]">Amarillo · En Alerta</p>
           </div>
-          <p class="text-2xl font-bold tabular-nums">5 contratos</p>
-          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--warning)]" style="width: 40%"></div>
-          </div>
-        </a>
+          <p id="summary-yellow" class="text-2xl font-bold tabular-nums mt-1">0</p>
+          <p class="text-xs text-[var(--muted-foreground)]">75% – 89% (requiere seguimiento)</p>
+        </button>
 
-        <a href="relaciones.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Índice de rotación mensual</span>
-            <span class="text-xs font-medium text-[var(--success)]">Meta &lt;3%</span>
+        <button type="button" data-traffic-filter="red" class="text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--error)] transition-all cursor-pointer">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--error)]"></span>
+            <p class="text-xs font-semibold text-[var(--error)]">Rojo · Crítico</p>
           </div>
-          <p class="text-2xl font-bold tabular-nums">2.1%</p>
-          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--chart-2)]" style="width: 21%"></div>
-          </div>
-        </a>
+          <p id="summary-red" class="text-2xl font-bold tabular-nums mt-1">0</p>
+          <p class="text-xs text-[var(--muted-foreground)]">&lt; 75% (acción inmediata)</p>
+        </button>
 
-        <a href="formacion.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">% Cumplimiento formación</span>
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">142h ejec.</span>
-          </div>
-          <p class="text-2xl font-bold tabular-nums">78.4%</p>
-          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--chart-3)]" style="width: 78.4%"></div>
-          </div>
-        </a>
-
-        <a href="nomina.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Costo nómina (Real vs Presup.)</span>
-            <span class="text-xs font-medium text-[var(--success)]">-1.8%</span>
-          </div>
-          <p class="text-2xl font-bold tabular-nums">$48,250 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ $49,150</span></p>
-          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--chart-4)]" style="width: 98.2%"></div>
-          </div>
-        </a>
-
-        <a href="bienestar.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Presupuesto Bienestar (Anual)</span>
-            <span id="kpi-bienestar-diff" class="text-xs font-medium text-[var(--muted-foreground)]">YoY</span>
-          </div>
-          <p class="text-2xl font-bold tabular-nums"><span id="kpi-bienestar-current">$0</span> <span class="text-xs font-normal text-[var(--muted-foreground)]">vs <span id="kpi-bienestar-prev">$0</span></span></p>
-          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--chart-5)]" style="width: 82%"></div>
-          </div>
-        </a>
-
-        <a href="ssl.html" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2 block">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Índice de ausentismo laboral</span>
-            <span class="text-xs font-medium text-[var(--warning)]">3 reposos</span>
-          </div>
-          <p class="text-2xl font-bold tabular-nums">3.4%</p>
-          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--warning)]" style="width: 34%"></div>
-          </div>
-        </a>
+        <div class="col-span-2 lg:col-span-1 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <p class="text-xs text-[var(--muted-foreground)]">Actividad en Vivo</p>
+          <p id="kpi-live-applicants" class="text-base font-bold tabular-nums">0 candidatos</p>
+          <p id="kpi-total-logs" class="text-xs text-[var(--primary)] font-medium">0 labores documentadas</p>
+        </div>
       </div>
+    </section>
+
+    <!-- Charts Section: Performance Over Time + Operational SLA Speed -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Time Series Chart (7 cols) -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 id="chart-title" class="text-base font-bold">Evolución del Desempeño en el Tiempo</h2>
+            <p id="chart-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-series="cumplimiento" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] cursor-pointer">
+            Cumplimiento %
+          </button>
+          <button type="button" data-series="cobertura" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] cursor-pointer">
+            Cobertura ATS (días)
+          </button>
+          <button type="button" data-series="rotacion" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] cursor-pointer">
+            Rotación vs Ausentismo
+          </button>
+          <button type="button" data-series="nomina" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] cursor-pointer">
+            Nómina vs Presup.
+          </button>
+        </div>
+
+        <div id="time-series-chart" class="w-full overflow-x-auto pt-1"></div>
+
+        <div id="chart-legend" class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]"></div>
+      </div>
+
+      <!-- Time-Based SLA Performance Stats (5 cols) -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4 min-w-0">
+        <div class="border-b border-[var(--border)] pb-3">
+          <h2 class="text-base font-bold">Estadísticas de Desempeño por Tiempo (SLA)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Velocidad de respuesta operativa frente al tiempo objetivo establecido por proceso.
+          </p>
+        </div>
+        <div id="sla-stats-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Detailed Objectives Table: Targets vs Actuals with Traffic Light -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Matriz de Objetivos Establecidos vs. Cumplidos (Semáforo)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Puedes editar cualquier <strong>Resultado Actual</strong> directamente en la tabla para recalcular el semáforo y el índice global al instante.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="filter-area" class="text-xs text-[var(--muted-foreground)]">Área:</label>
+          <select id="filter-area" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2.5 pr-3 font-medium">Objetivo / KPI y Fórmula</th>
+              <th class="py-2.5 pr-3 font-medium whitespace-nowrap">Responsable</th>
+              <th class="py-2.5 pr-3 font-medium whitespace-nowrap">Objetivo Establecido</th>
+              <th class="py-2.5 pr-3 font-medium whitespace-nowrap">Resultado Actual</th>
+              <th class="py-2.5 pr-3 font-medium whitespace-nowrap">Cumplimiento</th>
+              <th class="py-2.5 pr-2 font-medium whitespace-nowrap">Semáforo</th>
+              <th class="py-2.5 text-right font-medium"></th>
+            </tr>
+          </thead>
+          <tbody id="scorecard-tbody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+
+      <!-- Add New SMART Objective Form -->
+      <form id="new-kpi-form" class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-3">
+        <p class="text-xs font-bold">+ Establecer Nuevo Objetivo SMART en el Informe</p>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input id="nk-name" type="text" required placeholder="Nombre del objetivo (ej. Tasa de satisfacción de clima laboral)"
+            class="sm:col-span-5 px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+          <select id="nk-area" class="sm:col-span-4 px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="Reclutamiento (ATS)">Reclutamiento (ATS)</option>
+            <option value="Personal y Contratos">Personal y Contratos</option>
+            <option value="Nómina y Parafiscales">Nómina y Parafiscales</option>
+            <option value="Formación (L&D)">Formación (L&D)</option>
+            <option value="Desempeño y Clima">Desempeño y Clima</option>
+            <option value="Seguridad Laboral (SSL)">Seguridad Laboral (SSL)</option>
+            <option value="Relaciones y Egresos">Relaciones y Egresos</option>
+            <option value="Bienestar Laboral">Bienestar Laboral</option>
+          </select>
+          <input id="nk-owner" type="text" placeholder="Responsable (ej. Coord. TH)"
+            class="sm:col-span-3 px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-12 gap-2.5">
+          <select id="nk-dir" class="col-span-2 sm:col-span-3 px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="higher_better">Mayor es mejor (≥ Meta)</option>
+            <option value="lower_better">Menor es mejor (≤ Meta)</option>
+          </select>
+          <input id="nk-target" type="number" step="any" required placeholder="Meta establecida"
+            class="sm:col-span-3 px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+          <input id="nk-actual" type="number" step="any" required placeholder="Resultado actual"
+            class="sm:col-span-3 px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+          <select id="nk-unit" class="sm:col-span-1 px-2 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="%">%</option>
+            <option value="días">días</option>
+            <option value="USD">USD</option>
+            <option value="pts">pts</option>
+          </select>
+          <button type="submit" class="col-span-2 sm:col-span-2 py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+            + Agregar
+          </button>
+        </div>
+      </form>
     </section>
 
     <!-- Live Compliance & Activity Breakdown Across All 9 Roles -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-bold">Avance de Responsabilidades y Bitácora por Cargo</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Haz clic en cualquier cargo para auditar sus registros y labores documentadas.</p>
+          <h2 class="text-base font-bold">Semáforo de Responsabilidades y Bitácora por Cargo</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Avance en vivo sincronizado desde las 9 subpáginas de roles.</p>
         </div>
-        <span id="kpi-total-logs" class="text-xs font-semibold text-[var(--primary)]"></span>
+        <a href="direccion.html" class="text-xs font-semibold text-[var(--primary)] hover:underline">
+          Abrir Bitácora de Dirección &rarr;
+        </a>
       </div>
       <div id="roles-compliance-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
@@ -142,54 +227,6 @@
   <footer id="site-footer"></footer>
 
   <script src="assets/brain-data.js"></script>
-  <script>
-    (function () {
-      const { ROLES, escapeHtml, formatUSD, loadState, renderHeader, renderFooter } = window.BRAIN_DATA;
-      renderHeader("kpis");
-      renderFooter();
-
-      const state = loadState();
-      const applicants = state.applicants || [];
-      const quotes = state.bienestarQuotes || [];
-      const prevTotal = quotes.reduce((s, q) => s + (Number(q.prevYear) || 0), 0);
-      const currTotal = quotes.reduce((s, q) => s + (Number(q.currentQuote) || 0), 0);
-      const diffPct = prevTotal > 0 ? (((currTotal - prevTotal) / prevTotal) * 100).toFixed(1) : "0.0";
-      const diffSign = currTotal >= prevTotal ? "+" : "";
-
-      document.getElementById("kpi-portal-applicants").textContent = `${applicants.length} candidatos`;
-      document.getElementById("kpi-bienestar-current").textContent = formatUSD(currTotal);
-      document.getElementById("kpi-bienestar-prev").textContent = formatUSD(prevTotal);
-      document.getElementById("kpi-bienestar-diff").textContent = `${diffSign}${diffPct}% vs ant.`;
-
-      const totalLogs = Object.values(state.logs || {}).reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
-      document.getElementById("kpi-total-logs").textContent = `${totalLogs} labores documentadas en total`;
-
-      const grid = document.getElementById("roles-compliance-grid");
-      grid.innerHTML = ROLES.map(role => {
-        const respMap = (state.responsibilities && state.responsibilities[role.id]) || {};
-        const totalResp = role.responsibilities.length;
-        const doneResp = role.responsibilities.filter(r => respMap[r.id]).length;
-        const pct = totalResp ? Math.round((doneResp / totalResp) * 100) : 0;
-        const logCount = (state.logs && state.logs[role.id] ? state.logs[role.id].length : 0);
-
-        return `
-          <a href="${role.page}" class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-2.5 block">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(role.badge)}</span>
-              <span class="text-xs font-bold tabular-nums">${pct}%</span>
-            </div>
-            <h3 class="text-sm font-bold">${escapeHtml(role.tabName)}</h3>
-            <div class="w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
-              <div class="h-full bg-[var(--primary)]" style="width: ${pct}%"></div>
-            </div>
-            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-              <span>${doneResp}/${totalResp} responsabilidades</span>
-              <span>${logCount} labores</span>
-            </div>
-          </a>
-        `;
-      }).join("");
-    })();
-  </script>
+  <script src="assets/kpis-page.js"></script>
 </body>
 </html>
