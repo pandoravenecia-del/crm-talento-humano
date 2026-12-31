@@ -114,13 +114,22 @@
         </div>
       </div>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-[var(--muted-foreground)]">
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-[var(--muted-foreground)]">
         <a href="#workspace" class="hover:text-[var(--foreground)] transition-colors">Espacio por Cargo</a>
-        <a href="#modulos" class="hover:text-[var(--foreground)] transition-colors">8 Módulos</a>
-        <a href="#kpis" class="hover:text-[var(--foreground)] transition-colors">KPIs en Tiempo Real</a>
+        <button type="button" id="nav-open-portal" class="hover:text-[var(--primary)] text-[var(--foreground)] font-semibold transition-colors cursor-pointer">
+          Portal de Empleo
+        </button>
+        <button type="button" id="nav-jump-bienestar" class="hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          Bienestar Laboral
+        </button>
+        <a href="#modulos" class="hover:text-[var(--foreground)] transition-colors">9 Módulos</a>
+        <a href="#kpis" class="hover:text-[var(--foreground)] transition-colors">KPIs</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="header-btn-portal" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-medium hover:border-[var(--primary)] transition-colors cursor-pointer">
+          Portal Empleo
+        </button>
         <a href="#workspace" class="px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition-opacity">
           Documentar Labor
         </a>
@@ -139,20 +148,23 @@
           <img src="assets/ofimak.png" alt="Ofimak" title="Ofimak" class="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover shadow-xs transition-transform duration-200 hover:scale-105" />
         </div>
         <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
-          Plataforma Integral Hire-to-Retire
+          Plataforma Integral Hire-to-Retire + Portal de Empleo
         </p>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
           Segmenta roles de oficina, controla responsabilidades y documenta cada labor en tiempo real.
         </h1>
         <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
-          Un CRM diseñado para equipos de Talento Humano y Finanzas de Weppa &amp; Ofimak: cada cargo tiene su propio tablero de control operativo, alertas legales automáticas (contratos, IVSS, FAOV, INCES, MINTRA) y una bitácora individual para registrar evidencias y entregables diarios.
+          Un CRM diseñado para equipos de Talento Humano y Finanzas de Weppa &amp; Ofimak: incluye portal propio de postulación con base de datos digital, control de presupuestos y cotizaciones de Bienestar Laboral con comparativa anual, alertas legales (contratos, IVSS, FAOV, INCES, MINTRA) y bitácora diaria por cargo.
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a href="#workspace" class="px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90 transition-opacity">
             Abrir CRM por Cargo
           </a>
+          <button type="button" id="hero-open-portal" class="px-4 py-2.5 rounded-lg bg-[var(--card)] border border-[var(--primary)] text-[var(--primary)] text-sm font-semibold hover:bg-[var(--accent)] transition-colors cursor-pointer">
+            Probar Portal de Empleo
+          </button>
           <a href="#modulos" class="px-4 py-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm font-medium hover:bg-[var(--accent)] transition-colors">
-            Ver Arquitectura de 8 Módulos
+            Ver 9 Módulos
           </a>
         </div>
       </div>
@@ -165,23 +177,24 @@
             <p class="text-base font-semibold">Pulso Operativo Hoy</p>
           </div>
           <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-[var(--accent)] text-[var(--foreground)]">
-            8 Roles Activos
+            9 Roles Activos
           </span>
         </div>
 
-        <!-- Animated Neural Hub SVG -->
+        <!-- Animated Neural Hub SVG (9 Roles) -->
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
-          <svg viewBox="0 0 360 155" class="w-full h-auto" role="img" aria-label="Animación de red neuronal Brain conectando los 8 roles de oficina">
+          <svg viewBox="0 0 360 162" class="w-full h-auto" role="img" aria-label="Animación de red neuronal Brain conectando los 9 roles de oficina">
             <!-- Connection lines with animated data flow -->
             <g stroke="var(--primary)" stroke-opacity="0.45" stroke-width="1.5" fill="none">
-              <line x1="180" y1="78" x2="54" y2="28" class="animate-flow-dash" />
-              <line x1="180" y1="78" x2="128" y2="22" class="animate-flow-dash" />
-              <line x1="180" y1="78" x2="232" y2="22" class="animate-flow-dash" />
-              <line x1="180" y1="78" x2="306" y2="28" class="animate-flow-dash" />
-              <line x1="180" y1="78" x2="54" y2="128" class="animate-flow-dash" />
-              <line x1="180" y1="78" x2="128" y2="134" class="animate-flow-dash" />
-              <line x1="180" y1="78" x2="232" y2="134" class="animate-flow-dash" />
-              <line x1="180" y1="78" x2="306" y2="128" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="50" y2="25" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="136" y2="20" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="224" y2="20" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="310" y2="25" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="39" y2="136" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="109" y2="140" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="180" y2="142" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="251" y2="140" class="animate-flow-dash" />
+              <line x1="180" y1="78" x2="321" y2="136" class="animate-flow-dash" />
             </g>
 
             <!-- Central Animated Brain Logo Hub -->
@@ -196,40 +209,44 @@
               <circle class="syn-right" cx="42" cy="39" r="2.8" fill="#2dd4bf"/>
             </g>
 
-            <!-- 8 Role Nodes -->
+            <!-- 9 Role Nodes -->
             <g font-size="10" font-weight="600" fill="var(--foreground)">
               <g class="animate-float-slow">
-                <rect x="20" y="14" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
-                <text x="54" y="29" text-anchor="middle">ATS</text>
+                <rect x="16" y="14" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--primary)" />
+                <text x="50" y="29" text-anchor="middle">ATS + Portal</text>
               </g>
               <g class="animate-float-slow" style="animation-delay: 0.4s">
-                <rect x="94" y="8" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
-                <text x="128" y="23" text-anchor="middle">Personal</text>
+                <rect x="102" y="8" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+                <text x="136" y="23" text-anchor="middle">Personal</text>
               </g>
               <g class="animate-float-slow" style="animation-delay: 0.8s">
-                <rect x="198" y="8" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
-                <text x="232" y="23" text-anchor="middle">Nómina</text>
+                <rect x="190" y="8" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+                <text x="224" y="23" text-anchor="middle">Nómina</text>
               </g>
               <g class="animate-float-slow" style="animation-delay: 1.2s">
-                <rect x="272" y="14" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
-                <text x="306" y="29" text-anchor="middle">L&amp;D</text>
+                <rect x="276" y="14" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+                <text x="310" y="29" text-anchor="middle">L&amp;D</text>
               </g>
 
-              <g class="animate-float-slow" style="animation-delay: 0.6s">
-                <rect x="20" y="119" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
-                <text x="54" y="134" text-anchor="middle">Clima</text>
+              <g class="animate-float-slow" style="animation-delay: 0.5s">
+                <rect x="8" y="125" width="62" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+                <text x="39" y="140" text-anchor="middle">Clima</text>
               </g>
-              <g class="animate-float-slow" style="animation-delay: 1.0s">
-                <rect x="94" y="125" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
-                <text x="128" y="140" text-anchor="middle">SSL</text>
+              <g class="animate-float-slow" style="animation-delay: 0.9s">
+                <rect x="78" y="129" width="62" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+                <text x="109" y="144" text-anchor="middle">SSL</text>
               </g>
-              <g class="animate-float-slow" style="animation-delay: 1.4s">
-                <rect x="198" y="125" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
-                <text x="232" y="140" text-anchor="middle">Egresos</text>
+              <g class="animate-float-slow" style="animation-delay: 1.3s">
+                <rect x="148" y="131" width="64" height="22" rx="6" fill="var(--card)" stroke="var(--primary)" />
+                <text x="180" y="146" text-anchor="middle">Bienestar</text>
               </g>
-              <g class="animate-float-slow" style="animation-delay: 1.8s">
-                <rect x="272" y="119" width="68" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
-                <text x="306" y="134" text-anchor="middle">KPIs</text>
+              <g class="animate-float-slow" style="animation-delay: 1.6s">
+                <rect x="220" y="129" width="62" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+                <text x="251" y="144" text-anchor="middle">Egresos</text>
+              </g>
+              <g class="animate-float-slow" style="animation-delay: 1.9s">
+                <rect x="290" y="125" width="62" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+                <text x="321" y="140" text-anchor="middle">KPIs</text>
               </g>
             </g>
           </svg>
@@ -237,9 +254,9 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            <p class="text-xs text-[var(--muted-foreground)]">Cobertura Vacantes</p>
-            <p class="text-xl font-bold tabular-nums mt-0.5">18 días</p>
-            <p class="text-xs text-[var(--success)] mt-0.5">Meta: &le; 21 días</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Postulantes en Portal</p>
+            <p id="hero-total-applicants" class="text-xl font-bold tabular-nums mt-0.5">4</p>
+            <p class="text-xs text-[var(--success)] mt-0.5">Base de datos digital</p>
           </div>
           <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
             <p class="text-xs text-[var(--muted-foreground)]">Contratos por Vencer</p>
@@ -247,9 +264,9 @@
             <p class="text-xs text-[var(--warning)] mt-0.5">Ventana 30 / 15 / 5d</p>
           </div>
           <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            <p class="text-xs text-[var(--muted-foreground)]">Plan de Formación</p>
-            <p class="text-xl font-bold tabular-nums mt-0.5">78.4%</p>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Cumplimiento anual</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Bienestar y Eventos</p>
+            <p id="hero-total-quotes" class="text-xl font-bold tabular-nums mt-0.5">5 cotiz.</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Comparativa interanual</p>
           </div>
           <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
             <p class="text-xs text-[var(--muted-foreground)]">Labores Documentadas</p>
@@ -317,6 +334,9 @@
             </div>
           </div>
 
+          <!-- Specialized Interactive Tool per Role (ATS Job Portal & DB / Bienestar Quotes & YoY Comparison) -->
+          <div id="role-specialized-widget" class="hidden"></div>
+
           <!-- CRM Operational Panel (Dynamic per role) -->
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -375,7 +395,7 @@
                 class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] resize-none"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-2 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">
+            <button type="submit" class="w-full py-2 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
               + Registrar Labor en Bitácora
             </button>
           </form>
@@ -402,16 +422,16 @@
       </div>
     </section>
 
-    <!-- 8-Module Architecture Grid -->
+    <!-- 9-Module Architecture Grid -->
     <section id="modulos" class="space-y-5 scroll-mt-16">
       <div>
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Mapa de los 8 Módulos del Sistema</h2>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Mapa de los 9 Módulos del Sistema</h2>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
           Haz clic en cualquier módulo para saltar directamente al espacio CRM del cargo responsable.
         </p>
       </div>
 
-      <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Populated by JS -->
       </div>
     </section>
@@ -422,17 +442,17 @@
         <div>
           <h2 class="text-lg sm:text-xl font-bold tracking-tight">Dashboard Gerencial — KPIs en Tiempo Real</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            Consolidado automático alimentado por la operación diaria de los 7 cargos operativos.
+            Consolidado automático alimentado por la operación diaria de los 8 cargos operativos.
           </p>
         </div>
         <span class="text-xs font-medium text-[var(--success)]">Sincronizado con módulos</span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Tiempo promedio de cobertura</span>
-            <span class="text-xs font-medium text-[var(--success)]">-3 días vs mes ant.</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Tiempo promedio cobertura</span>
+            <span class="text-xs font-medium text-[var(--success)]">-3d vs ant.</span>
           </div>
           <p class="text-2xl font-bold tabular-nums">18.4 días</p>
           <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
@@ -442,7 +462,18 @@
 
         <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Contratos por vencer (30 días)</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Postulantes en Portal Propio</span>
+            <span class="text-xs font-medium text-[var(--primary)]">BD Digital</span>
+          </div>
+          <p id="kpi-portal-applicants" class="text-2xl font-bold tabular-nums">4 candidatos</p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--primary)]" style="width: 68%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Contratos por vencer (30d)</span>
             <span class="text-xs font-medium text-[var(--warning)]">2 críticos (&le;5d)</span>
           </div>
           <p class="text-2xl font-bold tabular-nums">5 contratos</p>
@@ -454,7 +485,7 @@
         <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs text-[var(--muted-foreground)]">Índice de rotación mensual</span>
-            <span class="text-xs font-medium text-[var(--success)]">Saludable (&lt;3%)</span>
+            <span class="text-xs font-medium text-[var(--success)]">Meta &lt;3%</span>
           </div>
           <p class="text-2xl font-bold tabular-nums">2.1%</p>
           <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
@@ -464,8 +495,8 @@
 
         <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">% Cumplimiento plan de formación</span>
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">142h ejecutadas</span>
+            <span class="text-xs text-[var(--muted-foreground)]">% Cumplimiento formación</span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">142h ejec.</span>
           </div>
           <p class="text-2xl font-bold tabular-nums">78.4%</p>
           <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
@@ -475,8 +506,8 @@
 
         <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">Costo total nómina (Real vs. Presup.)</span>
-            <span class="text-xs font-medium text-[var(--success)]">-1.8% bajo presup.</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Costo nómina (Real vs Presup.)</span>
+            <span class="text-xs font-medium text-[var(--success)]">-1.8%</span>
           </div>
           <p class="text-2xl font-bold tabular-nums">$48,250 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ $49,150</span></p>
           <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
@@ -486,12 +517,23 @@
 
         <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
           <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)]">Presupuesto Bienestar (Anual)</span>
+            <span id="kpi-bienestar-diff" class="text-xs font-medium text-[var(--muted-foreground)]">YoY</span>
+          </div>
+          <p class="text-2xl font-bold tabular-nums"><span id="kpi-bienestar-current">$14,650</span> <span class="text-xs font-normal text-[var(--muted-foreground)]">vs <span id="kpi-bienestar-prev">$13,950</span></span></p>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
+            <div class="h-full rounded-full bg-[var(--chart-5)]" style="width: 82%"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between">
             <span class="text-xs text-[var(--muted-foreground)]">Índice de ausentismo laboral</span>
-            <span class="text-xs font-medium text-[var(--warning)]">3 reposos activos</span>
+            <span class="text-xs font-medium text-[var(--warning)]">3 reposos</span>
           </div>
           <p class="text-2xl font-bold tabular-nums">3.4%</p>
           <div class="w-full h-1.5 rounded-full bg-[var(--border)]">
-            <div class="h-full rounded-full bg-[var(--chart-5)]" style="width: 34%"></div>
+            <div class="h-full rounded-full bg-[var(--warning)]" style="width: 34%"></div>
           </div>
         </div>
       </div>
@@ -499,38 +541,159 @@
 
   </main>
 
+  <!-- Public Job Portal Modal (Portal de Empleo Propio Weppa & Ofimak) -->
+  <div id="job-portal-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-5 sm:p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+        <div class="flex items-center gap-3">
+          <img src="assets/weppa.png" alt="Weppa" class="h-10 w-10 rounded-lg object-cover border border-[var(--border)]" />
+          <img src="assets/ofimak.png" alt="Ofimak" class="h-10 w-10 rounded-full object-cover border border-[var(--border)]" />
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Portal Público de Empleo · Acceso Abierto</span>
+            <h3 id="portal-modal-title" class="text-lg sm:text-xl font-bold tracking-tight">Trabaja con Nosotros — Weppa &amp; Ofimak</h3>
+          </div>
+        </div>
+        <button type="button" id="close-portal-modal" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          Cerrar &times;
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+        Este es el enlace público que Talento Humano difunde en LinkedIn, WhatsApp, redes sociales y grupos de empleo. Cada postulación alimenta automáticamente la <strong>Base de Datos Digital de Candidatos</strong> dentro de Brain.
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Open Vacancies List -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Vacantes Disponibles</h4>
+            <span id="portal-vacancies-count" class="text-xs text-[var(--primary)] font-semibold"></span>
+          </div>
+          <div id="portal-vacancies-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Public Candidate Application Form -->
+        <div class="lg:col-span-6 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3.5">
+          <div>
+            <h4 class="text-sm font-bold">Formulario de Postulación Directa</h4>
+            <p class="text-xs text-[var(--muted-foreground)]">Tus datos ingresarán directamente al equipo de Selección.</p>
+          </div>
+
+          <div id="portal-success-banner" class="hidden p-3 rounded-lg bg-[var(--success)]/15 text-[var(--success)] text-xs font-medium">
+            ¡Postulación registrada con éxito! Tus datos ya están en la Base de Datos Digital de Reclutamiento.
+          </div>
+
+          <form id="portal-apply-form" class="space-y-3">
+            <div>
+              <label for="apply-vacancy" class="block text-xs font-medium mb-1">Vacante a la que te postulas *</label>
+              <select id="apply-vacancy" required class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="apply-name" class="block text-xs font-medium mb-1">Nombre y Apellido *</label>
+                <input id="apply-name" type="text" required placeholder="Ej. Valentina Rivas"
+                  class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+              </div>
+              <div>
+                <label for="apply-phone" class="block text-xs font-medium mb-1">Teléfono / WhatsApp *</label>
+                <input id="apply-phone" type="text" required placeholder="Ej. 0414-5551234"
+                  class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="apply-email" class="block text-xs font-medium mb-1">Correo electrónico *</label>
+                <input id="apply-email" type="email" required placeholder="valentina@correo.com"
+                  class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+              </div>
+              <div>
+                <label for="apply-source" class="block text-xs font-medium mb-1">¿Dónde viste la vacante?</label>
+                <select id="apply-source" class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="WhatsApp / Grupos Empleo">WhatsApp / Grupos Empleo</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Instagram / Redes">Instagram / Redes</option>
+                  <option value="Kuentro">Kuentro</option>
+                  <option value="Referido">Referido</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="apply-cv" class="block text-xs font-medium mb-1">Resumen de experiencia o enlace a CV / LinkedIn *</label>
+              <textarea id="apply-cv" rows="2" required placeholder="Ej. 4 años en contabilidad e impuestos parafiscales. Link CV: drive.google.com/..."
+                class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+              Enviar Postulación a Base de Datos Digital
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="border-t border-[var(--border)] mt-12 py-6 text-center text-xs text-[var(--muted-foreground)]">
     Brain — Prototipo CRM de Gestión de Talento Humano y Documentación de Labores por Cargo
   </footer>
 
   <script>
+    const DEFAULT_VACANCIES = [
+      { id: "vac-contable", title: "Analista Contable", dept: "Finanzas", modality: "Presencial · Caracas", priority: "Alta", active: true },
+      { id: "vac-logistica", title: "Coordinador de Logística", dept: "Operaciones", modality: "Presencial · Almacén", priority: "Alta", active: true },
+      { id: "vac-ventas", title: "Ejecutivo Comercial", dept: "Ventas", modality: "Híbrido · Gran Caracas", priority: "Media", active: true }
+    ];
+
+    const DEFAULT_APPLICANTS = [
+      { id: "app1", name: "Valentina Rivas", phone: "0414-3219876", email: "vrivas@gmail.com", vacancyId: "vac-contable", vacancyTitle: "Analista Contable", source: "WhatsApp / Grupos Empleo", cv: "5 años en contabilidad, declaraciones IVSS/FAOV/INCES.", status: "Preseleccionado", date: "Hoy, 10:15" },
+      { id: "app2", name: "Gabriel Morales", phone: "0412-8874410", email: "gmorales@hotmail.com", vacancyId: "vac-logistica", vacancyTitle: "Coordinador de Logística", source: "LinkedIn", cv: "Ing. Industrial, manejo de inventarios y despacho.", status: "En evaluación", date: "Hoy, 09:05" },
+      { id: "app3", name: "Daniela Pacheco", phone: "0424-1903321", email: "dpacheco@gmail.com", vacancyId: "vac-ventas", vacancyTitle: "Ejecutivo Comercial", source: "Instagram / Redes", cv: "Experiencia B2B en suministros corporativos.", status: "Recibido", date: "Ayer, 17:40" },
+      { id: "app4", name: "Ricardo Soto", phone: "0414-7721109", email: "rsoto.cont@gmail.com", vacancyId: "vac-contable", vacancyTitle: "Analista Contable", source: "Kuentro", cv: "Lic. Contaduría Pública, manejo multimoneda.", status: "En evaluación", date: "Ayer, 14:22" }
+    ];
+
+    const DEFAULT_BIENESTAR_QUOTES = [
+      { id: "bq1", event: "Evento y Bolsas de Navidad", supplier: "Eventos & Catering CCS", refCode: "COT-2026-089 · 68 personas", prevYear: 7000, currentQuote: 7450, status: "Aprobada / Pagada" },
+      { id: "bq2", event: "Fiesta Día del Trabajador", supplier: "Producciones Ávila", refCode: "COT-2026-031 · Salón y agasajo", prevYear: 2800, currentQuote: 2950, status: "Aprobada / Pagada" },
+      { id: "bq3", event: "Obsequio Día de las Madres", supplier: "Corporativos VIP", refCode: "COT-2026-044 · 34 colaboradoras", prevYear: 1350, currentQuote: 1420, status: "Aprobada / Pagada" },
+      { id: "bq4", event: "Obsequio Día del Padre", supplier: "Distribuidora Gourmet", refCode: "COT-2026-052 · 31 colaboradores", prevYear: 1200, currentQuote: 1250, status: "Enviada a pago" },
+      { id: "bq5", event: "Útiles Escolares (Hijos)", supplier: "Mayorista Escolar Ofimak", refCode: "COT-2026-071 · 29 kits escolares", prevYear: 1600, currentQuote: 1580, status: "Cotización archivada" }
+    ];
+
     const ROLES = [
       {
         id: "ats",
         badge: "Módulo 1 y 1.1",
-        tabName: "Reclutamiento (ATS)",
-        title: "Especialista de Reclutamiento y Onboarding",
+        tabName: "Reclutamiento y Portal (ATS)",
+        title: "Especialista de Reclutamiento, Portal de Empleo y Onboarding",
         dept: "Atracción de Talento",
-        desc: "Controla vacantes, pipeline de selección, fuentes (LinkedIn, Kuentro, referidos), tiempo de cobertura e inducción de nuevos ingresos.",
-        processes: ["Control de Vacantes", "Evaluación Técnica/Psicológica", "Verificación Cédula/Referencias", "Planteamiento de Oferta", "Onboarding y Equipos"],
+        desc: "Publica vacantes en el portal propio con links para redes/grupos de empleo, alimenta la base de datos digital de candidatos, controla el pipeline de 9 etapas y gestiona el Onboarding.",
+        processes: ["Portal de Empleo y Difusión", "Control de Vacantes", "Evaluación Técnica/Psicológica", "Verificación Cédula/Referencias", "Planteamiento de Oferta", "Onboarding y Equipos"],
         responsibilities: [
+          { id: "r0", text: "Publicar vacantes en el Portal de Empleo propio y difundir link en redes y grupos de empleo", done: true },
           { id: "r1", text: "Actualizar estatus de vacantes abiertas en las 9 etapas del pipeline", done: true },
-          { id: "r2", text: "Registrar fuente de reclutamiento (LinkedIn, Kuentro, referidos) por candidato", done: true },
+          { id: "r2", text: "Clasificar postulantes en la Base de Datos Digital según fuente (WhatsApp, LinkedIn, Kuentro, referidos)", done: true },
           { id: "r3", text: "Validar verificación de cédula y referencias laborales antes de oferta", done: false },
           { id: "r4", text: "Confirmar presentación de empresa, inducción y asignación de equipos (Onboarding)", done: false }
         ],
-        crmTitle: "Vacantes Activas y Tiempo de Cobertura",
+        crmTitle: "Pipeline Interno de Vacantes y Tiempo de Cobertura",
         crmSubtitle: "Cálculo automático entre fecha de aprobación y cierre",
         crmTag: "Pipeline 9 Estados",
         crmType: "table",
-        crmHeaders: ["Cargo / Depto", "Motivo", "Fuente", "Estatus Actual", "Días"],
+        crmHeaders: ["Cargo / Depto", "Motivo", "Fuente Principal", "Estatus Actual", "Días"],
         crmRows: [
-          ["Analista Contable · Finanzas", "Reemplazo", "Kuentro", "Verificación referencias", "14d"],
-          ["Coord. Logística · Operaciones", "Nuevo ingreso", "LinkedIn", "Evaluación médica y psic.", "21d"],
-          ["Ejecutivo Ventas · Comercial", "Nuevo ingreso", "Referidos", "Planteamiento de oferta", "11d"],
+          ["Analista Contable · Finanzas", "Reemplazo", "Portal Propio / WhatsApp", "Verificación referencias", "14d"],
+          ["Coord. Logística · Operaciones", "Nuevo ingreso", "Portal Propio / LinkedIn", "Evaluación médica y psic.", "21d"],
+          ["Ejecutivo Comercial · Ventas", "Nuevo ingreso", "Portal Propio / Redes", "Planteamiento de oferta", "11d"],
           ["Asistente SSL · Seguridad", "Reemplazo", "Kuentro", "Vacante cubierta", "16d"]
         ],
         defaultLogs: [
+          { id: "l0", title: "Difusión de link del Portal de Empleo para Analista Contable en 4 grupos y LinkedIn", process: "Portal de Empleo y Difusión", status: "Completada", notes: "Ingresaron nuevos candidatos directo a la base de datos digital.", date: "Hoy, 10:20" },
           { id: "l1", title: "Verificación de 2 referencias laborales para Analista Contable", process: "Verificación Cédula/Referencias", status: "Completada", notes: "Referencias positivas en empresa anterior. Listo para oferta.", date: "Hoy, 09:30" },
           { id: "l2", title: "Coordinación de laptop e inducción para Asistente SSL", process: "Onboarding y Equipos", status: "En progreso", notes: "IT confirmó entrega de equipo para el lunes 8:00 AM.", date: "Ayer, 16:15" }
         ]
@@ -702,16 +865,47 @@
         ]
       },
       {
-        id: "direccion",
+        id: "bienestar",
         badge: "Módulo 8",
+        tabName: "Bienestar Laboral",
+        title: "Coordinación de Bienestar Laboral, Eventos y Beneficios No Salariales",
+        dept: "Talento Humano · Bienestar Corporativo",
+        desc: "Centraliza presupuestos, cotizaciones de proveedores y comparativas anuales de eventos corporativos y beneficios no salariales (Día del Trabajador, Madres, Padres, Útiles Escolares, Bolsas y Fiesta de Navidad), evitando cotizaciones dispersas por WhatsApp.",
+        processes: ["Presupuestos y Cotizaciones", "Eventos Corporativos", "Obsequios Especiales (Madres/Padres)", "Útiles Escolares", "Bolsas y Evento Navidad"],
+        responsibilities: [
+          { id: "b1", text: "Archivar todas las cotizaciones con proveedor, monto y número de personas (cero cotizaciones sueltas en WhatsApp)", done: true },
+          { id: "b2", text: "Comparar presupuesto actual vs. gasto histórico del año anterior antes de solicitar pago", done: true },
+          { id: "b3", text: "Planificar logística anual: Fiesta Día del Trabajador, Día de las Madres, Día del Padre, Útiles Escolares y Navidad", done: false },
+          { id: "b4", text: "Documentar actas de entrega de beneficios no salariales (útiles escolares, bolsas y obsequios navideños)", done: false }
+        ],
+        crmTitle: "Calendario Anual de Eventos y Beneficios No Salariales",
+        crmSubtitle: "Cobertura de personal y planificación por temporada",
+        crmTag: "Beneficios No Salariales",
+        crmType: "table",
+        crmHeaders: ["Evento / Beneficio", "Mes Objetivo", "Alcance", "Responsable", "Estado Logístico"],
+        crmRows: [
+          ["Fiesta Día del Trabajador", "Mayo", "Toda la plantilla (68 colab.)", "Coord. TH", "Ejecutado"],
+          ["Obsequio Día de las Madres", "Mayo", "34 madres colaboradoras", "Coord. TH", "Ejecutado"],
+          ["Obsequio Día del Padre", "Junio", "31 padres colaboradores", "Coord. TH", "En orden de pago"],
+          ["Entrega de Útiles Escolares", "Septiembre", "29 hijos en edad escolar", "Coord. TH", "Cotizaciones archivadas"],
+          ["Evento y Bolsas de Navidad", "Diciembre", "Toda la plantilla (68 colab.)", "Coord. TH + Finanzas", "Presupuesto referenciado ($7,000 ant.)"]
+        ],
+        defaultLogs: [
+          { id: "lb1", title: "Archivo de 3 cotizaciones para Evento y Bolsas de Navidad con referencia año pasado ($7,000)", process: "Bolsas y Evento Navidad", status: "Completada", notes: "Seleccionada opción Eventos & Catering CCS ($7,450 por incremento de 6 colaboradores). Soporte cargado en CRM.", date: "Hoy, 11:40" },
+          { id: "lb2", title: "Levantamiento de tallas/edades para kits de Útiles Escolares", process: "Útiles Escolares", status: "En progreso", notes: "29 kits cotizados con Mayorista Escolar Ofimak ($1,580).", date: "Ayer, 15:20" }
+        ]
+      },
+      {
+        id: "direccion",
+        badge: "Módulo 9",
         tabName: "Dirección (KPIs)",
         title: "Gerencia de Talento Humano y Dirección",
         dept: "Dirección Ejecutiva",
-        desc: "Supervisa los 6 indicadores clave en tiempo real, valida presupuestos de nómina y audita el cumplimiento de labores documentadas por todo el equipo.",
-        processes: ["Revisión KPIs", "Presupuesto Nómina", "Auditoría de Labores", "Comité Ejecutivo"],
+        desc: "Supervisa los indicadores clave en tiempo real, valida presupuestos de nómina y bienestar laboral, y audita el cumplimiento de labores documentadas por todo el equipo.",
+        processes: ["Revisión KPIs", "Presupuesto Nómina y Bienestar", "Auditoría de Labores", "Comité Ejecutivo"],
         responsibilities: [
-          { id: "dir1", text: "Monitorear tiempo promedio de cobertura de vacantes e índice de rotación", done: true },
-          { id: "dir2", text: "Controlar desviación de costo total de nómina (real vs. presupuesto)", done: true },
+          { id: "dir1", text: "Monitorear tiempo promedio de cobertura de vacantes, base de postulantes e índice de rotación", done: true },
+          { id: "dir2", text: "Controlar desviación de costo total de nómina y comparativa anual de Bienestar Laboral", done: true },
           { id: "dir3", text: "Revisar semanalmente el índice de ausentismo y cumplimiento de formación", done: false }
         ],
         crmTitle: "Resumen Ejecutivo de Indicadores Críticos",
@@ -723,22 +917,48 @@
           ["Tiempo promedio cobertura vacantes", "18.4 días", "&le; 21 días", "En meta"],
           ["Contratos por vencer (30 días)", "5 contratos", "0 sin gestión", "Requiere acción"],
           ["Índice de rotación mensual", "2.1%", "&lt; 3.0%", "Saludable"],
-          ["Costo nómina (Real vs Presupuesto)", "$48,250 vs $49,150", "&le; 100%", "Bajo presupuesto"]
+          ["Costo nómina (Real vs Presupuesto)", "$48,250 vs $49,150", "&le; 100%", "Bajo presupuesto"],
+          ["Bienestar Laboral (Actual vs Año Ant.)", "$14,650 vs $13,950", "Histórico centralizado", "+5.0% (por headcount)"]
         ],
         defaultLogs: [
-          { id: "l10", title: "Revisión mensual de costo de nómina vs presupuesto con Finanzas", process: "Presupuesto Nómina", status: "Completada", notes: "Desviación favorable del -1.8%.", date: "Ayer, 17:30" }
+          { id: "l10", title: "Revisión mensual de costo de nómina y presupuesto anual de Bienestar con Finanzas", process: "Presupuesto Nómina y Bienestar", status: "Completada", notes: "Nómina -1.8% bajo presupuesto; cotizaciones de eventos centralizadas.", date: "Ayer, 17:30" }
         ]
       }
     ];
 
-    const STORAGE_KEY = "brain_crm_state_v1";
+    const STORAGE_KEY = "brain_crm_state_v2";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatUSD(num) {
+      const val = Number(num) || 0;
+      return "$" + val.toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
 
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.vacancies && parsed.applicants && parsed.bienestarQuotes) {
+            return parsed;
+          }
+        }
       } catch (e) {}
-      const initial = { activeRoleId: "ats", responsibilities: {}, logs: {} };
+      const initial = {
+        activeRoleId: "ats",
+        responsibilities: {},
+        logs: {},
+        vacancies: [...DEFAULT_VACANCIES],
+        applicants: [...DEFAULT_APPLICANTS],
+        bienestarQuotes: [...DEFAULT_BIENESTAR_QUOTES]
+      };
       ROLES.forEach(r => {
         initial.responsibilities[r.id] = r.responsibilities.reduce((acc, item) => {
           acc[item.id] = item.done;
@@ -755,18 +975,79 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
-      updateHeroCounter();
+      updateCountersAndKPIs();
     }
 
-    function updateHeroCounter() {
-      const total = Object.values(state.logs).reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
-      document.getElementById("hero-total-logs").textContent = total;
+    function updateCountersAndKPIs() {
+      const totalLogs = Object.values(state.logs).reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
+      const totalApplicants = (state.applicants || []).length;
+      const quotes = state.bienestarQuotes || [];
+
+      const prevTotal = quotes.reduce((s, q) => s + (Number(q.prevYear) || 0), 0);
+      const currTotal = quotes.reduce((s, q) => s + (Number(q.currentQuote) || 0), 0);
+      const diffPct = prevTotal > 0 ? (((currTotal - prevTotal) / prevTotal) * 100).toFixed(1) : "0.0";
+      const diffSign = currTotal >= prevTotal ? "+" : "";
+
+      const elLogs = document.getElementById("hero-total-logs");
+      if (elLogs) elLogs.textContent = totalLogs;
+
+      const elHeroApp = document.getElementById("hero-total-applicants");
+      if (elHeroApp) elHeroApp.textContent = totalApplicants;
+
+      const elKpiApp = document.getElementById("kpi-portal-applicants");
+      if (elKpiApp) elKpiApp.textContent = `${totalApplicants} candidatos`;
+
+      const elHeroQuotes = document.getElementById("hero-total-quotes");
+      if (elHeroQuotes) elHeroQuotes.textContent = `${quotes.length} cotiz.`;
+
+      const elKpiCurr = document.getElementById("kpi-bienestar-current");
+      if (elKpiCurr) elKpiCurr.textContent = formatUSD(currTotal);
+
+      const elKpiPrev = document.getElementById("kpi-bienestar-prev");
+      if (elKpiPrev) elKpiPrev.textContent = formatUSD(prevTotal);
+
+      const elKpiDiff = document.getElementById("kpi-bienestar-diff");
+      if (elKpiDiff) elKpiDiff.textContent = `${diffSign}${diffPct}% vs año ant.`;
     }
 
     function statusBadgeClass(status) {
-      if (status === "Completada") return "bg-[var(--success)]/15 text-[var(--success)]";
-      if (status === "En progreso") return "bg-[var(--primary)]/15 text-[var(--primary)]";
+      if (status === "Completada" || status === "Aprobada / Pagada" || status === "Preseleccionado") {
+        return "bg-[var(--success)]/15 text-[var(--success)]";
+      }
+      if (status === "En progreso" || status === "En evaluación" || status === "Cotización archivada") {
+        return "bg-[var(--primary)]/15 text-[var(--primary)]";
+      }
       return "bg-[var(--warning)]/15 text-[var(--warning)]";
+    }
+
+    function buildVacancyShareUrl(vacancyId) {
+      const base = window.location.href.split("#")[0];
+      return `${base}#empleo=${encodeURIComponent(vacancyId)}`;
+    }
+
+    function copyTextToClipboard(text, btnElement) {
+      const original = btnElement.textContent;
+      const done = () => {
+        btnElement.textContent = "¡Link copiado!";
+        setTimeout(() => { btnElement.textContent = original; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      callback();
     }
 
     function renderRoleTabs() {
@@ -779,7 +1060,7 @@
             role="tab"
             aria-selected="${isActive}"
             data-role-id="${role.id}"
-            class="px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border ${
+            class="px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border cursor-pointer ${
               isActive
                 ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
                 : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
@@ -795,6 +1076,326 @@
           state.activeRoleId = btn.dataset.roleId;
           saveState();
           renderAll();
+        });
+      });
+    }
+
+    function renderSpecializedWidget(role) {
+      const container = document.getElementById("role-specialized-widget");
+      if (role.id === "ats") {
+        container.className = "space-y-6";
+        const vacancies = state.vacancies || [];
+        const applicants = state.applicants || [];
+
+        container.innerHTML = `
+          <!-- Own Job Portal Publisher & Shareable Links -->
+          <div class="bg-[var(--card)] border border-[var(--primary)]/40 rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
+              <div>
+                <span class="text-xs font-semibold text-[var(--primary)] uppercase tracking-wider">Portal de Empleo Propio</span>
+                <h4 class="text-sm font-bold mt-0.5">Publicación de Vacantes y Links para Redes / Grupos</h4>
+                <p class="text-xs text-[var(--muted-foreground)]">Publica vacantes abiertas y copia el enlace directo para difundirlo en WhatsApp, LinkedIn o grupos de empleo.</p>
+              </div>
+              <button type="button" id="ats-open-public-portal" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shrink-0">
+                Ver Portal Público (${vacancies.length})
+              </button>
+            </div>
+
+            <!-- Quick Publish Vacancy Form -->
+            <form id="ats-publish-vacancy-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input id="new-vac-title" type="text" required placeholder="Nuevo cargo (ej. Asistente Administrativo)"
+                class="sm:col-span-5 px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              <input id="new-vac-dept" type="text" required placeholder="Depto (ej. Administración)"
+                class="sm:col-span-3 px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              <input id="new-vac-mod" type="text" placeholder="Sede / Modalidad" value="Presencial · Caracas"
+                class="sm:col-span-4 px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              <button type="submit" class="sm:col-span-12 py-2 px-3 rounded-lg border border-[var(--primary)] text-[var(--primary)] text-xs font-semibold hover:bg-[var(--accent)] transition-colors cursor-pointer">
+                + Publicar Vacante y Generar Link de Postulación
+              </button>
+            </form>
+
+            <!-- Active Published Links -->
+            <div class="space-y-2">
+              ${vacancies.map(v => `
+                <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold truncate">${escapeHtml(v.title)} <span class="font-normal text-[var(--muted-foreground)]">· ${escapeHtml(v.dept)} (${escapeHtml(v.modality)})</span></p>
+                    <p class="text-xs text-[var(--muted-foreground)] font-mono truncate mt-0.5">#empleo=${escapeHtml(v.id)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-copy-vac="${escapeHtml(v.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)] transition-colors cursor-pointer">
+                      Copiar link
+                    </button>
+                    <button type="button" data-test-vac="${escapeHtml(v.id)}" class="px-2.5 py-1 rounded bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-semibold hover:opacity-85 transition-opacity cursor-pointer">
+                      Postularse
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Digital Candidate Database -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold">Base de Datos Digital de Postulantes (${applicants.length})</h4>
+                <p class="text-xs text-[var(--muted-foreground)]">Candidatos recibidos automáticamente desde el Portal Público de Empleo.</p>
+              </div>
+              <input id="ats-search-applicant" type="text" placeholder="Buscar cargo o nombre..."
+                class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-3 font-medium">Candidato / Contacto</th>
+                    <th class="py-2 pr-3 font-medium">Vacante</th>
+                    <th class="py-2 pr-3 font-medium">Fuente</th>
+                    <th class="py-2 pr-3 font-medium">Estatus</th>
+                    <th class="py-2 font-medium text-right">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="ats-applicants-tbody" class="divide-y divide-[var(--border)]">
+                  ${renderApplicantRows(applicants)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("ats-open-public-portal").addEventListener("click", () => openJobPortal());
+
+        document.getElementById("ats-publish-vacancy-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const title = document.getElementById("new-vac-title").value.trim();
+          const dept = document.getElementById("new-vac-dept").value.trim();
+          const mod = document.getElementById("new-vac-mod").value.trim() || "Presencial";
+          if (!title || !dept) return;
+          const slug = "vac-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + (Date.now() % 1000);
+          state.vacancies.unshift({ id: slug, title, dept, modality: mod, priority: "Media", active: true });
+          saveState();
+          renderActiveRole();
+        });
+
+        container.querySelectorAll("[data-copy-vac]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const url = buildVacancyShareUrl(btn.dataset.copyVac);
+            copyTextToClipboard(url, btn);
+          });
+        });
+
+        container.querySelectorAll("[data-test-vac]").forEach(btn => {
+          btn.addEventListener("click", () => openJobPortal(btn.dataset.testVac));
+        });
+
+        const searchInput = document.getElementById("ats-search-applicant");
+        searchInput.addEventListener("input", () => {
+          const q = searchInput.value.trim().toLowerCase();
+          const filtered = (state.applicants || []).filter(a =>
+            a.name.toLowerCase().includes(q) ||
+            a.vacancyTitle.toLowerCase().includes(q) ||
+            a.source.toLowerCase().includes(q)
+          );
+          document.getElementById("ats-applicants-tbody").innerHTML = renderApplicantRows(filtered);
+          bindApplicantTableActions();
+        });
+
+        bindApplicantTableActions();
+        return;
+      }
+
+      if (role.id === "bienestar") {
+        container.className = "space-y-6";
+        const quotes = state.bienestarQuotes || [];
+        const prevTotal = quotes.reduce((s, q) => s + (Number(q.prevYear) || 0), 0);
+        const currTotal = quotes.reduce((s, q) => s + (Number(q.currentQuote) || 0), 0);
+        const diff = currTotal - prevTotal;
+        const diffPct = prevTotal > 0 ? ((diff / prevTotal) * 100).toFixed(1) : "0.0";
+
+        container.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--primary)]/40 rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="border-b border-[var(--border)] pb-3">
+              <span class="text-xs font-semibold text-[var(--primary)] uppercase tracking-wider">Control Financiero de Eventos y Beneficios</span>
+              <h4 class="text-sm font-bold mt-0.5">Repositorio de Cotizaciones y Comparativa Interanual</h4>
+              <p class="text-xs text-[var(--muted-foreground)]">Consulta al instante cuánto costó cada evento el año pasado (ej. Navidad $7,000) y archiva cotizaciones formales sin perderlas en chats de WhatsApp.</p>
+            </div>
+
+            <!-- Summary Comparison Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                <p class="text-xs text-[var(--muted-foreground)]">Gasto Año Anterior (Ref.)</p>
+                <p class="text-lg font-bold tabular-nums mt-0.5">${formatUSD(prevTotal)}</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Punto de referencia histórico</p>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                <p class="text-xs text-[var(--muted-foreground)]">Presupuesto / Cotizado Actual</p>
+                <p class="text-lg font-bold tabular-nums mt-0.5">${formatUSD(currTotal)}</p>
+                <p class="text-xs ${diff <= 0 ? "text-[var(--success)]" : "text-[var(--warning)]"}">
+                  ${diff >= 0 ? "+" : ""}${formatUSD(diff)} (${diff >= 0 ? "+" : ""}${diffPct}% vs año ant.)
+                </p>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                <p class="text-xs text-[var(--muted-foreground)]">Cotizaciones Respaldadas</p>
+                <p class="text-lg font-bold tabular-nums mt-0.5">${quotes.length} archivos</p>
+                <p class="text-xs text-[var(--success)]">100% trazables para pago</p>
+              </div>
+            </div>
+
+            <!-- Form to Add Quote / Budget Comparison -->
+            <form id="bienestar-quote-form" class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-3">
+              <p class="text-xs font-semibold">Archivar Nueva Cotización / Presupuesto de Evento</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="bq-event" type="text" required placeholder="Evento (ej. Bolsas de Navidad / Día del Niño)"
+                  class="px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                <input id="bq-supplier" type="text" required placeholder="Proveedor (ej. Distribuidora Alimentos)"
+                  class="px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="bq-prev" type="number" min="0" step="1" required placeholder="Gasto Año Ant. ($)"
+                  class="px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                <input id="bq-curr" type="number" min="0" step="1" required placeholder="Cotización Actual ($)"
+                  class="px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                <select id="bq-status" class="px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="Cotización archivada">Cotización archivada</option>
+                  <option value="Enviada a pago">Enviada a pago</option>
+                  <option value="Aprobada / Pagada">Aprobada / Pagada</option>
+                </select>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="bq-ref" type="text" placeholder="N° cotización, sede o cantidad de personas (ej. COT-102 · 70 personas)"
+                  class="flex-1 px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shrink-0">
+                  + Guardar Cotización
+                </button>
+              </div>
+            </form>
+
+            <!-- Comparative Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-3 font-medium">Evento / Proveedor</th>
+                    <th class="py-2 pr-3 font-medium whitespace-nowrap">Año Ant.</th>
+                    <th class="py-2 pr-3 font-medium whitespace-nowrap">Cotiz. Actual</th>
+                    <th class="py-2 pr-3 font-medium whitespace-nowrap">Variación</th>
+                    <th class="py-2 pr-2 font-medium">Estatus</th>
+                    <th class="py-2 text-right font-medium"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${quotes.map(q => {
+                    const d = (Number(q.currentQuote) || 0) - (Number(q.prevYear) || 0);
+                    const pct = q.prevYear > 0 ? ((d / q.prevYear) * 100).toFixed(1) : "0.0";
+                    return `
+                      <tr class="hover:bg-[var(--background)]/60">
+                        <td class="py-2.5 pr-3">
+                          <p class="font-semibold">${escapeHtml(q.event)}</p>
+                          <p class="text-[var(--muted-foreground)]">${escapeHtml(q.supplier)}${q.refCode ? " · " + escapeHtml(q.refCode) : ""}</p>
+                        </td>
+                        <td class="py-2.5 pr-3 tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${formatUSD(q.prevYear)}</td>
+                        <td class="py-2.5 pr-3 tabular-nums font-semibold whitespace-nowrap">${formatUSD(q.currentQuote)}</td>
+                        <td class="py-2.5 pr-3 tabular-nums whitespace-nowrap ${d <= 0 ? "text-[var(--success)]" : "text-[var(--warning)]"}">
+                          ${d >= 0 ? "+" : ""}${formatUSD(d)} (${d >= 0 ? "+" : ""}${pct}%)
+                        </td>
+                        <td class="py-2.5 pr-2 whitespace-nowrap">
+                          <span class="px-2 py-0.5 rounded font-medium ${statusBadgeClass(q.status)}">${escapeHtml(q.status)}</span>
+                        </td>
+                        <td class="py-2.5 text-right">
+                          <button type="button" data-del-quote="${escapeHtml(q.id)}" title="Eliminar cotización" class="text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 cursor-pointer">&times;</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("bienestar-quote-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const event = document.getElementById("bq-event").value.trim();
+          const supplier = document.getElementById("bq-supplier").value.trim();
+          const prevYear = Number(document.getElementById("bq-prev").value) || 0;
+          const currentQuote = Number(document.getElementById("bq-curr").value) || 0;
+          const status = document.getElementById("bq-status").value;
+          const refCode = document.getElementById("bq-ref").value.trim();
+          if (!event || !supplier) return;
+
+          state.bienestarQuotes.unshift({
+            id: "bq_" + Date.now(),
+            event,
+            supplier,
+            refCode,
+            prevYear,
+            currentQuote,
+            status
+          });
+          saveState();
+          renderActiveRole();
+        });
+
+        container.querySelectorAll("[data-del-quote]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.bienestarQuotes = state.bienestarQuotes.filter(q => q.id !== btn.dataset.delQuote);
+            saveState();
+            renderActiveRole();
+          });
+        });
+        return;
+      }
+
+      container.className = "hidden";
+      container.innerHTML = "";
+    }
+
+    function renderApplicantRows(applicants) {
+      if (!applicants || applicants.length === 0) {
+        return `<tr><td colspan="5" class="py-4 text-center text-[var(--muted-foreground)]">No se encontraron postulantes.</td></tr>`;
+      }
+      return applicants.map(a => `
+        <tr class="hover:bg-[var(--background)]/60">
+          <td class="py-2.5 pr-3">
+            <p class="font-semibold">${escapeHtml(a.name)}</p>
+            <p class="text-[var(--muted-foreground)]">${escapeHtml(a.phone)} · ${escapeHtml(a.email)}</p>
+            <p class="text-[var(--muted-foreground)] truncate max-w-xs" title="${escapeHtml(a.cv)}">${escapeHtml(a.cv)}</p>
+          </td>
+          <td class="py-2.5 pr-3 whitespace-nowrap font-medium">${escapeHtml(a.vacancyTitle)}</td>
+          <td class="py-2.5 pr-3 whitespace-nowrap text-[var(--muted-foreground)]">${escapeHtml(a.source)}</td>
+          <td class="py-2.5 pr-3 whitespace-nowrap">
+            <select data-app-status="${escapeHtml(a.id)}" class="px-2 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="Recibido" ${a.status === "Recibido" ? "selected" : ""}>Recibido</option>
+              <option value="En evaluación" ${a.status === "En evaluación" ? "selected" : ""}>En evaluación</option>
+              <option value="Preseleccionado" ${a.status === "Preseleccionado" ? "selected" : ""}>Preseleccionado</option>
+            </select>
+          </td>
+          <td class="py-2.5 text-right whitespace-nowrap">
+            <button type="button" data-del-app="${escapeHtml(a.id)}" title="Eliminar candidato" class="text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 cursor-pointer">&times;</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function bindApplicantTableActions() {
+      const container = document.getElementById("ats-applicants-tbody");
+      if (!container) return;
+      container.querySelectorAll("[data-app-status]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const item = (state.applicants || []).find(a => a.id === sel.dataset.appStatus);
+          if (item) {
+            item.status = sel.value;
+            saveState();
+          }
+        });
+      });
+      container.querySelectorAll("[data-del-app]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.applicants = (state.applicants || []).filter(a => a.id !== btn.dataset.delApp);
+          saveState();
+          renderActiveRole();
         });
       });
     }
@@ -832,11 +1433,15 @@
 
       respList.querySelectorAll("input[type='checkbox']").forEach(cb => {
         cb.addEventListener("change", () => {
+          if (!state.responsibilities[role.id]) state.responsibilities[role.id] = {};
           state.responsibilities[role.id][cb.dataset.respId] = cb.checked;
           saveState();
           renderActiveRole();
         });
       });
+
+      // Specialized interactive widget (ATS Job Portal & DB / Bienestar Quotes)
+      renderSpecializedWidget(role);
 
       // CRM Table
       document.getElementById("crm-panel-title").textContent = role.crmTitle;
@@ -885,16 +1490,16 @@
       list.innerHTML = filtered.map(log => `
         <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
           <div class="flex items-start justify-between gap-2">
-            <p class="text-xs font-semibold leading-snug">${log.title}</p>
-            <button type="button" data-delete-log="${log.id}" title="Eliminar registro"
-              class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 shrink-0">&times;</button>
+            <p class="text-xs font-semibold leading-snug">${escapeHtml(log.title)}</p>
+            <button type="button" data-delete-log="${escapeHtml(log.id)}" title="Eliminar registro"
+              class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 shrink-0 cursor-pointer">&times;</button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs px-2 py-0.5 rounded font-medium ${statusBadgeClass(log.status)}">${log.status}</span>
-            <span class="text-xs text-[var(--muted-foreground)]">${log.process}</span>
-            <span class="text-xs text-[var(--muted-foreground)] ml-auto">${log.date}</span>
+            <span class="text-xs px-2 py-0.5 rounded font-medium ${statusBadgeClass(log.status)}">${escapeHtml(log.status)}</span>
+            <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(log.process)}</span>
+            <span class="text-xs text-[var(--muted-foreground)] ml-auto">${escapeHtml(log.date)}</span>
           </div>
-          ${log.notes ? `<p class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]/60">${log.notes}</p>` : ""}
+          ${log.notes ? `<p class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]/60">${escapeHtml(log.notes)}</p>` : ""}
         </div>
       `).join("");
 
@@ -911,7 +1516,7 @@
       const grid = document.getElementById("modules-grid");
       grid.innerHTML = ROLES.map(role => `
         <button type="button" data-jump-role="${role.id}"
-          class="text-left p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors space-y-2 flex flex-col justify-between">
+          class="text-left p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors space-y-2 flex flex-col justify-between cursor-pointer">
           <div class="space-y-1.5">
             <span class="text-xs font-semibold text-[var(--primary)]">${role.badge}</span>
             <h3 class="text-sm font-bold">${role.tabName}</h3>
@@ -931,13 +1536,144 @@
       });
     }
 
+    // Public Job Portal Modal Logic
+    function openJobPortal(selectedVacancyId) {
+      const modal = document.getElementById("job-portal-modal");
+      const listEl = document.getElementById("portal-vacancies-list");
+      const selectEl = document.getElementById("apply-vacancy");
+      const countEl = document.getElementById("portal-vacancies-count");
+      const banner = document.getElementById("portal-success-banner");
+      banner.classList.add("hidden");
+
+      const vacancies = state.vacancies || [];
+      countEl.textContent = `${vacancies.length} activas`;
+
+      listEl.innerHTML = vacancies.map(v => `
+        <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold">${escapeHtml(v.title)}</p>
+              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(v.dept)} · ${escapeHtml(v.modality)}</p>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-medium">Abierta</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" data-portal-copy="${escapeHtml(v.id)}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">
+              Copiar link para compartir
+            </button>
+            <button type="button" data-portal-select="${escapeHtml(v.id)}" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">
+              Elegir vacante
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      selectEl.innerHTML = vacancies.map(v => `
+        <option value="${escapeHtml(v.id)}">${escapeHtml(v.title)} — ${escapeHtml(v.dept)}</option>
+      `).join("");
+
+      if (selectedVacancyId && vacancies.some(v => v.id === selectedVacancyId)) {
+        selectEl.value = selectedVacancyId;
+      }
+
+      listEl.querySelectorAll("[data-portal-select]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectEl.value = btn.dataset.portalSelect;
+          document.getElementById("apply-name").focus();
+        });
+      });
+
+      listEl.querySelectorAll("[data-portal-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          copyTextToClipboard(buildVacancyShareUrl(btn.dataset.portalCopy), btn);
+        });
+      });
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeJobPortal() {
+      document.getElementById("job-portal-modal").classList.add("hidden");
+      if (window.location.hash.startsWith("#empleo")) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    document.getElementById("portal-apply-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const vacancyId = document.getElementById("apply-vacancy").value;
+      const vacObj = (state.vacancies || []).find(v => v.id === vacancyId);
+      const vacancyTitle = vacObj ? vacObj.title : "Postulación General";
+      const name = document.getElementById("apply-name").value.trim();
+      const phone = document.getElementById("apply-phone").value.trim();
+      const email = document.getElementById("apply-email").value.trim();
+      const source = document.getElementById("apply-source").value;
+      const cv = document.getElementById("apply-cv").value.trim();
+      if (!name || !phone || !email) return;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      state.applicants.unshift({
+        id: "app_" + Date.now(),
+        name,
+        phone,
+        email,
+        vacancyId,
+        vacancyTitle,
+        source,
+        cv,
+        status: "Recibido",
+        date: `Hoy, ${timeStr}`
+      });
+
+      state.activeRoleId = "ats";
+      saveState();
+      renderAll();
+
+      e.target.reset();
+      document.getElementById("portal-success-banner").classList.remove("hidden");
+    });
+
+    document.getElementById("close-portal-modal").addEventListener("click", closeJobPortal);
+    document.getElementById("job-portal-modal").addEventListener("click", (e) => {
+      if (e.target.id === "job-portal-modal") closeJobPortal();
+    });
+
+    ["nav-open-portal", "header-btn-portal", "hero-open-portal"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", () => openJobPortal());
+    });
+
+    const navBienestar = document.getElementById("nav-jump-bienestar");
+    if (navBienestar) {
+      navBienestar.addEventListener("click", () => {
+        state.activeRoleId = "bienestar";
+        saveState();
+        renderAll();
+        document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    function checkUrlHashForPortal() {
+      const h = window.location.hash || "";
+      if (h === "#empleo") {
+        openJobPortal();
+      } else if (h.startsWith("#empleo=")) {
+        const vacId = decodeURIComponent(h.replace("#empleo=", ""));
+        openJobPortal(vacId);
+      }
+    }
+
+    window.addEventListener("hashchange", checkUrlHashForPortal);
+
     function renderAll() {
       renderRoleTabs();
       renderActiveRole();
-      updateHeroCounter();
+      updateCountersAndKPIs();
     }
 
-    // Form submit handler
+    // Form submit handler for Labor Logbook
     document.getElementById("labor-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const titleInput = document.getElementById("labor-title");
@@ -974,11 +1710,13 @@
     document.getElementById("btn-reset-demo").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       state = loadState();
+      renderModulesGrid();
       renderAll();
     });
 
     renderModulesGrid();
     renderAll();
+    checkUrlHashForPortal();
   </script>
 </body>
 </html>
