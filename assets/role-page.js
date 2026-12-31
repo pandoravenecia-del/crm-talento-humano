@@ -26,7 +26,7 @@
   const TABS = [
     { id: "resumen", label: "Objetivos del mes" },
     { id: "herramientas", label: "Herramientas del cargo" },
-    { id: "bitacora", label: "Bitácora e historial mensual" },
+    { id: "bitacora", label: "Bitácora mensual" },
     { id: "equipo", label: "Trabajo en equipo" }
   ];
   const ATS_STAGES = ["Recibido", "En evaluación", "Preseleccionado", "Oferta", "Contratado"];
@@ -56,26 +56,6 @@
   const fmtVal = (v, unit) => (v === null || v === undefined ? "—" : unit === "%" ? `${v}%` : `${v} ${unit}`);
 
   root.innerHTML = `
-    <div class="space-y-3">
-      <div class="print-hide flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-          <a href="index.html" class="hover:text-[var(--foreground)] transition-colors">&larr; Volver al Inicio</a>
-          <span>/</span>
-          <span class="text-[var(--foreground)] font-medium">${escapeHtml(role.tabName)}</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-export-backup" type="button" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">Descargar respaldo</button>
-          <label for="input-import-backup" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">Cargar respaldo</label>
-          <input id="input-import-backup" type="file" accept="application/json,.json" class="hidden" />
-          <button id="btn-reset-demo" type="button" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">Restaurar datos demo</button>
-        </div>
-      </div>
-      <nav aria-label="Navegación entre cargos" class="print-hide flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        ${ROLES.map((r) => `
-          <a href="${r.page}" class="px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border ${r.id === role.id ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"}">${escapeHtml(r.tabName)}</a>`).join("")}
-      </nav>
-    </div>
-
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 animate-fade-up">
       <div class="space-y-1 min-w-0">
         <div class="flex flex-wrap items-center gap-2">
@@ -1351,6 +1331,7 @@
     history.replaceState(null, "", "#" + id);
     renderTabs();
     renderPanel(id);
+    if (BD.refreshSidebar) BD.refreshSidebar();
   }
 
   function renderPanel(id) {
@@ -1366,6 +1347,7 @@
     renderBanner();
     renderTabs();
     renderPanel(activeTab);
+    if (BD.refreshSidebar) BD.refreshSidebar();
   }
 
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
@@ -1425,32 +1407,6 @@
     msg.classList.remove("hidden");
     setTimeout(() => msg.classList.add("hidden"), 3500);
     renderAll();
-  });
-
-  document.getElementById("btn-reset-demo").addEventListener("click", () => {
-    if (!confirm("Se restaurarán TODOS los datos demo (bitácoras, objetivos, tareas y herramientas). ¿Continuar?")) return;
-    state = resetState();
-    selectedMonth = defaultMonth(state, role.id);
-    renderAll();
-  });
-  document.getElementById("btn-export-backup").addEventListener("click", () => BD.exportStateJson());
-  document.getElementById("input-import-backup").addEventListener("change", (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        BD.importStateJson(String(reader.result));
-        state = loadState();
-        selectedMonth = defaultMonth(state, role.id);
-        renderAll();
-        alert("Respaldo cargado correctamente.");
-      } catch (err) {
-        alert("No se pudo cargar el respaldo: " + err.message);
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = "";
   });
 
   renderAll();

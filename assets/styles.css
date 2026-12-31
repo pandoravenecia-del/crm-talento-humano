@@ -138,7 +138,7 @@ body {
 .brain-kanban-board {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(228px, 1fr);
+  grid-auto-columns: minmax(212px, 1fr);
   gap: 0.75rem;
   overflow-x: auto;
   padding-bottom: 0.5rem;
@@ -166,9 +166,185 @@ body {
   text-overflow: ellipsis;
 }
 
-@media print {
-  header, footer, .print-hide, .brain-modal-backdrop, details, form#new-kpi-form, form#labor-form, form#handoff-form, #btn-reset-kpis, #btn-print-report {
+/* Dashboard Left Sidebar Shell (subpages only; index.html stays untouched) */
+#brain-app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--background);
+}
+
+.brain-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: 264px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.22s ease, width 0.2s ease;
+}
+
+.brain-sidebar.is-mobile-open {
+  transform: translateX(0);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+}
+
+.brain-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.brain-sidebar-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.brain-sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.brain-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.sb-subnav {
+  margin: 2px 0 6px 20px;
+  padding-left: 10px;
+  border-left: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  width: 100%;
+  padding: 0.45rem 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 12px;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sb-item:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.sb-item.is-active {
+  background: color-mix(in srgb, var(--primary) 11%, transparent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.sb-sub-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.4rem;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sb-sub-item:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.sb-sub-item.is-active {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+#brain-workspace-col {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .brain-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: translateX(0);
+    flex-shrink: 0;
+    box-shadow: none;
+  }
+
+  .brain-sidebar.is-collapsed {
+    width: 68px;
+  }
+
+  .brain-sidebar.is-collapsed .sb-label,
+  .brain-sidebar.is-collapsed .sb-subnav,
+  .brain-sidebar.is-collapsed .sb-section-title,
+  .brain-sidebar.is-collapsed .sb-chevron,
+  .brain-sidebar.is-collapsed .sb-hide-collapsed {
     display: none !important;
+  }
+
+  .brain-sidebar.is-collapsed .sb-item,
+  .brain-sidebar.is-collapsed .sb-center-collapsed {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .brain-sidebar.is-collapsed .sb-header {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .brain-sidebar.is-collapsed .sb-collapse-btn {
+    position: absolute;
+    right: -11px;
+    top: 18px;
+    width: 22px;
+    height: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    z-index: 52;
+  }
+
+  .brain-sidebar-backdrop {
+    display: none !important;
+  }
+}
+
+@media print {
+  header, footer, #brain-sidebar, #brain-sidebar-backdrop, .print-hide, .brain-modal-backdrop, details, form#new-kpi-form, form#labor-form, form#handoff-form, #btn-reset-kpis, #btn-print-report {
+    display: none !important;
+  }
+  #brain-app-shell, #brain-workspace-col {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
   }
   body {
     background: #ffffff !important;

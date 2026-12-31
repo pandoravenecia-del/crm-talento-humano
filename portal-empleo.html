@@ -13,14 +13,12 @@
   <header id="site-header"></header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-        <a href="index.html" class="hover:text-[var(--foreground)] transition-colors">&larr; Volver al Inicio</a>
-        <span>/</span>
-        <span class="text-[var(--foreground)] font-medium">Portal Público de Empleo</span>
-      </div>
-      <a href="ats.html" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
-        Ir a Gestión ATS (Base de Datos) &rarr;
+    <div id="portal-internal-bar" class="flex flex-wrap items-center justify-end gap-2">
+      <a href="portal-empleo.html?vista=publica" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+        Previsualizar vista pública del candidato &#8599;
+      </a>
+      <a href="ats.html#herramientas" class="text-xs px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition-opacity">
+        Ir a Gestión ATS (Kanban) &rarr;
       </a>
     </div>
 
@@ -53,7 +51,7 @@
 
     <!-- Vacancies + Application Form -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-6 space-y-4">
+      <div id="vacantes-disponibles" class="scroll-mt-20 lg:col-span-6 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Vacantes Disponibles</h2>
           <span id="portal-vacancies-count" class="text-xs font-semibold text-[var(--primary)]"></span>
@@ -61,7 +59,7 @@
         <div id="portal-vacancies-list" class="space-y-3"></div>
       </div>
 
-      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div id="formulario-postulacion" class="scroll-mt-20 lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="border-b border-[var(--border)] pb-3">
           <h2 class="text-base font-bold">Formulario de Postulación Directa</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Completa tus datos y selecciona la vacante de tu interés.</p>
@@ -69,7 +67,7 @@
 
         <div id="portal-success-banner" class="hidden p-3.5 rounded-lg bg-[var(--success)]/15 text-[var(--success)] text-xs font-medium space-y-1">
           <p>¡Postulación registrada con éxito! Tus datos ya están en la Base de Datos Digital de Weppa &amp; Ofimak.</p>
-          <a href="ats.html" class="underline font-semibold inline-block">Ver candidato en el panel ATS &rarr;</a>
+          <a id="portal-success-ats-link" href="ats.html#herramientas" class="underline font-semibold inline-block">Ver candidato en el panel ATS &rarr;</a>
         </div>
 
         <form id="portal-apply-form" class="space-y-3.5">
@@ -143,6 +141,16 @@
       renderHeader("portal");
       renderFooter();
 
+      const params = new URLSearchParams(window.location.search);
+      const requestedVac = params.get("vacante");
+      const isPublicMode = params.get("vista") === "publica" || !!requestedVac;
+      if (isPublicMode) {
+        const bar = document.getElementById("portal-internal-bar");
+        if (bar) bar.classList.add("hidden");
+        const atsLink = document.getElementById("portal-success-ats-link");
+        if (atsLink) atsLink.classList.add("hidden");
+      }
+
       let state = loadState();
       const vacancies = state.vacancies || [];
       const listEl = document.getElementById("portal-vacancies-list");
@@ -175,8 +183,6 @@
         <option value="${escapeHtml(v.id)}">${escapeHtml(v.title)} — ${escapeHtml(v.dept)}</option>
       `).join("");
 
-      const params = new URLSearchParams(window.location.search);
-      const requestedVac = params.get("vacante");
       if (requestedVac && vacancies.some(v => v.id === requestedVac)) {
         selectEl.value = requestedVac;
       }
@@ -195,7 +201,8 @@
       });
 
       document.getElementById("btn-copy-portal-url").addEventListener("click", function () {
-        copyTextToClipboard(window.location.href.split("?")[0], this);
+        const shareUrl = window.location.href.split("?")[0] + "?vista=publica";
+        copyTextToClipboard(shareUrl, this);
       });
 
       document.getElementById("portal-apply-form").addEventListener("submit", (e) => {
@@ -224,6 +231,8 @@
           source,
           cv,
           status: "Recibido",
+          stage: "Recibido",
+          score: 80,
           date: `Hoy, ${timeStr}`
         });
         saveState(state);
@@ -233,6 +242,7 @@
           selectEl.value = requestedVac;
         }
         document.getElementById("portal-success-banner").classList.remove("hidden");
+        if (window.BRAIN_DATA.refreshSidebar) window.BRAIN_DATA.refreshSidebar();
       });
     })();
   </script>

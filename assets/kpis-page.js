@@ -627,6 +627,7 @@
     renderSlaStats();
     renderScorecard(rep);
     renderReportsCatalog();
+    if (BD.refreshSidebar) BD.refreshSidebar();
   }
 
   document.getElementById("kpi-month-select").addEventListener("change", (e) => { selectedMonth = e.target.value; renderAll(); });
@@ -700,14 +701,7 @@
     downloadCsv(`brain-resumen-duenos-${selectedMonth}.csv`, rows);
   });
 
-  document.getElementById("btn-export-json").addEventListener("click", () => exportStateJson());
   document.getElementById("btn-print-report").addEventListener("click", () => window.print());
-  document.getElementById("btn-reset-kpis").addEventListener("click", () => {
-    if (!confirm("Se restaurarán todos los datos demo de Brain (objetivos, bitácoras, tareas y herramientas). ¿Continuar?")) return;
-    state = resetState();
-    selectedMonth = defaultMonth(state);
-    renderAll();
-  });
 
   populateRoleSelectors();
   renderAll();

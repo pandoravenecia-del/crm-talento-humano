@@ -14,26 +14,15 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
     <!-- Top Control Bar -->
-    <div class="print-hide flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-        <a href="index.html" class="hover:text-[var(--foreground)] transition-colors">&larr; Volver al Inicio</a>
-        <span>/</span>
-        <span class="text-[var(--foreground)] font-medium">Informe Mensual para Dueños</span>
+    <div class="print-hide flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1">
+        <button type="button" id="kpi-month-prev" aria-label="Mes anterior" class="px-2 py-1 rounded text-xs hover:bg-[var(--accent)] cursor-pointer">&lsaquo;</button>
+        <select id="kpi-month-select" aria-label="Seleccionar mes del informe" class="px-2 py-1 text-xs font-semibold bg-transparent text-[var(--foreground)] focus:outline-none"></select>
+        <button type="button" id="kpi-month-next" aria-label="Mes siguiente" class="px-2 py-1 rounded text-xs hover:bg-[var(--accent)] cursor-pointer">&rsaquo;</button>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1">
-          <button type="button" id="kpi-month-prev" aria-label="Mes anterior" class="px-2 py-1 rounded text-xs hover:bg-[var(--accent)] cursor-pointer">&lsaquo;</button>
-          <select id="kpi-month-select" aria-label="Seleccionar mes del informe" class="px-2 py-1 text-xs font-semibold bg-transparent text-[var(--foreground)] focus:outline-none"></select>
-          <button type="button" id="kpi-month-next" aria-label="Mes siguiente" class="px-2 py-1 rounded text-xs hover:bg-[var(--accent)] cursor-pointer">&rsaquo;</button>
-        </div>
         <button type="button" id="btn-export-month-csv" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
           Exportar Resumen CSV
-        </button>
-        <button type="button" id="btn-export-json" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
-          Respaldo JSON
-        </button>
-        <button type="button" id="btn-reset-kpis" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
-          Restaurar demo
         </button>
         <button type="button" id="btn-print-report" class="text-xs px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition-opacity cursor-pointer">
           Imprimir / Guardar PDF
@@ -42,7 +31,7 @@
     </div>
 
     <!-- Section 1: Executive Monthly Summary for Owners -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-6 animate-fade-up">
+    <section id="resumen-ejecutivo" class="scroll-mt-20 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-6 animate-fade-up">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div>
           <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Resumen Ejecutivo Mensual · Weppa &amp; Ofimak</p>
@@ -124,7 +113,7 @@
     </section>
 
     <!-- Section 2: Consolidated Monthly Audit Table by Role/Department -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
+    <section id="auditoria-cargos" class="scroll-mt-20 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
         <div>
           <h2 class="text-base font-bold">Auditoría Mensual Consolidada por Cargo y Departamento</h2>
@@ -155,7 +144,7 @@
     </section>
 
     <!-- Section 3: Time-Series Charts (5) + Operational SLA Stats (6) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <section id="tendencias-sla" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4 min-w-0">
         <div>
           <h2 id="chart-title" class="text-base font-bold">Evolución del Desempeño en el Tiempo</h2>
@@ -184,7 +173,7 @@
     </section>
 
     <!-- Section 4: Technical Ownership Matrix of SMART Objectives (27+) -->
-    <section id="matriz-objetivos" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
+    <section id="matriz-objetivos" class="scroll-mt-20 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold">Matriz Técnica de Titularidad de Objetivos SMART</h2>
@@ -249,7 +238,7 @@
     </section>
 
     <!-- Section 5: Catalog of 14 Predefined Executive Reports (PeopleForce Style) -->
-    <section id="reportes" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5 scroll-mt-16">
+    <section id="reportes" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5 scroll-mt-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
         <div>
           <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Centro de Reportería · Estilo Suite RR. HH.</p>
